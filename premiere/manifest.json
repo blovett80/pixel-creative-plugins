@@ -1,0 +1,77 @@
+{
+  "manifestVersion": 5,
+  "id": "c127fd06",
+  "name": "PixelDojo and Pixel Router Video",
+  "version": "1.0.0",
+  "main": "index.html",
+  "host": [
+    {
+      "app": "premierepro",
+      "minVersion": "25.6.0"
+    }
+  ],
+  "requiredPermissions": {
+    "network": {
+      "domains": [
+        "https://pixeldojo.ai",
+        "https://pixelrouter.ai",
+        "https://cdn.pixeldojo.ai",
+        "https://temp.pixeldojo.ai"
+      ]
+    },
+    "localFileSystem": "request"
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "pixelMedia",
+      "label": {
+        "default": "PixelDojo and Pixel Router Video"
+      },
+      "minimumSize": {
+        "width": 270,
+        "height": 380
+      },
+      "preferredDockedSize": {
+        "width": 330,
+        "height": 730
+      },
+      "preferredFloatingSize": {
+        "width": 360,
+        "height": 750
+      },
+      "icons": [
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/pixel23.png",
+          "scale": [
+            1
+          ],
+          "theme": [
+            "all"
+          ],
+          "species": [
+            "generic"
+          ]
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "width": 48,
+      "height": 48,
+      "path": "icons/pixel48.png",
+      "scale": [
+        1
+      ],
+      "theme": [
+        "all"
+      ],
+      "species": [
+        "pluginList"
+      ]
+    }
+  ]
+}

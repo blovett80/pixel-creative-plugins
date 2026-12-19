@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>PixelDojo and Pixel Router Video</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#182125;color:#f4f7f6;font:14px system-ui;overflow:auto}
+main{display:flex;flex-direction:column;padding:18px;width:100%;max-width:480px}
+header,.choices{display:flex;flex-direction:row;align-items:center}
+header{margin-bottom:14px;font-size:15px;font-weight:600}header img{width:28px;height:28px;margin-right:8px}
+label,.caption{display:block;font-size:13px;color:#c9d6d6;margin:10px 0 5px}
+input,textarea,button{border-radius:6px;font:14px system-ui;background:#253238;color:#f4f7f6;border:1px solid #475a61;padding:9px}
+button{cursor:pointer;min-height:36px}textarea,input[type=password],input[type=text]{width:100%;display:block}textarea{height:68px;resize:vertical}
+.choices button{flex:1;margin-right:4px}.choices button.selected,#generate{background:#c0fb87;color:#142c22;border-color:#c0fb87;font-weight:600}
+p{font-size:13px;line-height:18px;color:#bdcdd2;margin:10px 0 4px}.consent{margin:9px 0 12px;color:white}#generate{width:100%;height:40px}
+button:disabled{opacity:.6}#receipt{flex:1;min-width:0;margin-right:6px}#resume{flex:0 0 82px}
+#sample{margin-top:12px;background:#182125;color:#c0fb87;border:1px solid #537257}
+#info{color:#c0fb87}#preview{width:100%;margin-top:12px}
+@media(min-width:1000px){
+body{display:flex;align-items:center;min-height:100vh;padding:0 42px}
+main{max-width:348px;background:#1d292e;border-radius:14px;padding:16px}
+#example{margin-left:42px;flex:1}
+#preview{border-radius:10px}
+#demoLabel{font-size:15px;letter-spacing:1px;color:#c0fb87}
+#demoTitle{font-size:32px;font-weight:600;line-height:1.25;margin-top:8px}
+}
+</style></head>
+<body><main>
+<header><img src="icons/pixel48.png" alt="">PixelDojo and Pixel Router Video</header>
+<div class="caption">Service</div>
+<div class="choices"><button id="router" class="selected">Pixel Router</button><button id="dojo">PixelDojo</button></div>
+<div class="choices" style="margin-top:8px"><button id="video" class="selected">Video</button><button id="image">Still image</button></div>
+<label for="key">API key</label><input type="password" id="key" autocomplete="off" placeholder="For this request only">
+<label for="prompt">Prompt</label>
+<textarea id="prompt" placeholder="Describe the scene and motion"></textarea>
+<div class="caption">Aspect ratio</div>
+<div class="choices"><button id="wide" class="selected">16:9</button><button id="square">1:1</button><button id="tall">9:16</button></div>
+<p id="billing">Pixel Router receives your prompt. Live limits are USD 2 per clip and USD 0.25 per still.</p>
+<label class="consent"><input type="checkbox" id="paid"> Allow one paid generation</label>
+<button id="generate">Generate and import</button>
+<label for="receipt">Resume an existing job</label>
+<div class="choices"><input type="text" id="receipt" placeholder="Job ID"><button id="resume">Resume</button></div>
+<button id="sample">Import offline sample clip</button>
+<p id="info">Keep imported files in your chosen media folder.</p>
+</main><div id="example" style="display:none"><div id="demoLabel">PIXEL ROUTER   /   OFFLINE EXAMPLE • VIDEO STILL</div><div id="demoTitle">Dawn flight over the peaks</div><img id="preview" style="display:none" alt="Pixel Router example">
+</div><script src="client.js"></script><script src="panel.js"></script></body></html>
