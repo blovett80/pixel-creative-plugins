@@ -70,7 +70,7 @@ test('Sketch command inserts a layer and releases its fiber',async()=>{
 });
 test('Photoshop panel writes a temporary file, opens it modally and deletes it',async()=>{
  const fields={};
- for(const id of ['generate','resume','receipt','service','key','ratio','prompt','info','paid']){
+ for(const id of ['router','dojo','wide','square','tall','billing','preview','sample','generate','resume','receipt','service','key','ratio','prompt','info','paid']){
    fields[id]={value:opts[id]||'',addEventListener(event,callback){this[event]=callback}};
  }
  const events=[];
