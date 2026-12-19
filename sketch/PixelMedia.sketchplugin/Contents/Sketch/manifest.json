@@ -1,0 +1,15 @@
+{
+  "name": "Pixel Media",
+  "description": "Generate and insert images with PixelDojo or Pixel Router.",
+  "identifier": "ai.pixeldojo.pixelmedia.sketch",
+  "version": "0.1.0",
+  "author": "Brian Lovett",
+  "authorEmail": "support@pixeldojo.ai",
+  "homepage": "https://github.com/blovett80/pixel-creative-plugins",
+  "appcast": "https://github.com/blovett80/pixel-creative-plugins/releases/latest/download/appcast.json",
+  "commands": [
+    {"name":"Generate Image…","identifier":"generate","script":"main.js","handler":"onGenerate"},
+    {"name":"Resume Last Image…","identifier":"resume","script":"main.js","handler":"onResume"}
+  ],
+  "menu":{"title":"Pixel Media","items":["generate","resume"]}
+}
