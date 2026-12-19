@@ -2,19 +2,30 @@
   "name": "pixel-media-editors",
   "version": "1.0.0",
   "scripts": {
-    "test": "tsc --noEmit --strict --target es2020 --moduleResolution node --skipLibCheck canva.ts figma-ui.ts && tsc --noEmit --target es2020 --types @figma/plugin-typings --lib ES2020 --strict --skipLibCheck figma.ts",
-    "build": "node build.mjs"
+    "test": "tsc --noEmit --strict --target es2020 --moduleResolution node --skipLibCheck --esModuleInterop --jsx react canva.tsx canva-dev.ts figma-ui.ts figma-import.ts && tsc --noEmit --target es2020 --types @figma/plugin-typings --lib ES2020 --strict --skipLibCheck figma.ts",
+    "build": "node build.mjs && formatjs extract canva.tsx --additional-component-names Message --out-file dist/canva/strings.json"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "description": "",
   "dependencies": {
+    "@canva/app-i18n-kit": "^1.3.0",
+    "@canva/app-ui-kit": "^4.10.0",
     "@canva/asset": "^2.4.0",
     "@canva/design": "^3.0.0",
     "@figma/plugin-typings": "^1.143.0",
+    "@formatjs/cli": "^6.24.2",
+    "@formatjs/intl": "^3.1.8",
     "@types/node": "^22.20.8",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
     "esbuild": "^0.28.2",
+    "intl-messageformat": "^10.7.18",
+    "mobx": "^6.16.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-intl": "^7.1.14",
     "typescript": "^5.9.3"
   }
 }

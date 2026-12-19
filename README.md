@@ -26,6 +26,12 @@ The plugin sends the prompt and settings directly to the chosen service. It neve
 
 Run `node build.mjs` to refresh the bundled client and `node --test tests/*.test.cjs` to test. The Sketch tests simulate the native host and provider APIs. This preview has not been tested inside Sketch or with paid generation. Report issues without keys or signed media URLs at https://github.com/blovett80/pixel-creative-plugins/issues.
 
+## Import existing results into Canva, Figma and FigJam
+
+[Standalone preview downloads](https://github.com/blovett80/pixel-creative-plugins/releases/tag/import-v0.2.0) · [Setup and privacy](IMPORT.md)
+
+Import an image from either service and extract up to five colors without a local helper or API key. Canva inserts a palette strip. Figma and FigJam create editable swatches. These are development builds for existing results.
+
 ## Earlier development previews for Photoshop, Figma, FigJam and Canva
 
 [Development downloads](https://github.com/blovett80/pixel-creative-plugins/releases/tag/editors-v0.1.0) · [Setup, permissions and limitations](DEVELOPMENT.md)

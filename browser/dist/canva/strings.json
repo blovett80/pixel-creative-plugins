@@ -1,0 +1,42 @@
+{
+  "done": {
+    "defaultMessage": "Added to your design.",
+    "description": "Insertion succeeded"
+  },
+  "failed": {
+    "defaultMessage": "Couldn’t load this image. Download it from your provider and choose a smaller PNG or JPEG.",
+    "description": "Image file or link error"
+  },
+  "file": {
+    "defaultMessage": "Choose a PNG, JPEG or WebP up to 16 MB",
+    "description": "Local image file picker"
+  },
+  "intro": {
+    "defaultMessage": "Create a color palette from a PixelDojo or PixelRouter image. Try a sample or load your own result.",
+    "description": "Introduction to palette creation"
+  },
+  "link": {
+    "defaultMessage": "Or paste a provider image link or completed job JSON. Never paste API keys.",
+    "description": "Provider result input"
+  },
+  "load": {
+    "defaultMessage": "Load result",
+    "description": "Fetch image from provider"
+  },
+  "palette": {
+    "defaultMessage": "Add palette to design",
+    "description": "Insert a strip of colors"
+  },
+  "photo": {
+    "defaultMessage": "Add image to design",
+    "description": "Insert the source image"
+  },
+  "retry": {
+    "defaultMessage": "Couldn’t insert. Try a fixed-size design and check your connection.",
+    "description": "Upload or insertion failed"
+  },
+  "wait": {
+    "defaultMessage": "Processing…",
+    "description": "Busy indicator"
+  }
+}

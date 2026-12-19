@@ -1,0 +1,19 @@
+{
+  "name": "PixelDojo + PixelRouter",
+  "api": "1.0.0",
+  "editorType": [
+    "figma",
+    "figjam"
+  ],
+  "main": "code.js",
+  "ui": "ui.html",
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "https://pixelrouter.ai",
+      "https://pixeldojo.ai",
+      "https://temp.pixeldojo.ai",
+      "https://cdn.pixeldojo.ai"
+    ]
+  }
+}

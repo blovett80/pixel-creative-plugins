@@ -37,7 +37,18 @@ test('Canva marks generated asset and waits for upload before insertion',async()
  const fields={};const document={body:{},head:{appendChild(){}},createElement:()=>({}),getElementById:id=>fields[id]??={value:'test'}};
  const canva_sdk={asset:{v2:{content}},design:{v2:{designInteraction,autofill:{},templates:{},export:{},dragAndDrop:{}}}};
  const fetch=async()=>({ok:true,json:async()=>({id:'job',mime:'image/png',base64:'YWJj'})});
- vm.runInNewContext(readFileSync('dist/canva/app.js','utf8'),{window:{},document,canva_sdk,fetch});
+ vm.runInNewContext(readFileSync('dist/canva/dev.js','utf8'),{window:{},document,canva_sdk,fetch});
  await fields.generate.onclick();
  assert.deepEqual(actions,['app_generated','ready','asset']);
+});
+test('Figma imports separate editable swatches and rejects invalid colors',async()=>{
+ const messages=[],shapes=[];
+ const figma={showUI(){},ui:{postMessage:m=>messages.push(m)},currentPage:{},viewport:{center:{x:100,y:100},scrollAndZoomIntoView(){}},createRectangle:()=>{const rect={resize(){}};shapes.push(rect);return rect}};
+ vm.runInNewContext(readFileSync('dist/figma-import/code.js','utf8'),{figma,__html__:''});
+ await figma.ui.onmessage({colors:['#ff0000','#00ff00']});
+ assert.equal(shapes[0].fills[0].color.r,1);
+ assert.equal(shapes[1].x-shapes[0].x,96);
+ assert.equal(figma.currentPage.selection.length,2);
+ await figma.ui.onmessage({colors:['#zzzzzz']});
+ assert.equal(shapes.length,2);assert.equal(messages.at(-1).inserted,false);
 });
