@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 5,
+  "id": "ai.pixeldojo.pixelmedia.dev",
+  "name": "Pixel Media",
+  "version": "0.1.0",
+  "main": "index.html",
+  "host": [{"app":"PS","minVersion":"24.2.0"}],
+  "requiredPermissions": {
+    "network":{"domains":["https://pixeldojo.ai","https://pixelrouter.ai","https://cdn.pixeldojo.ai","https://temp.pixeldojo.ai"]},
+    "localFileSystem":"plugin"
+  },
+  "entrypoints":[{
+    "type":"panel","id":"pixelMedia","label":{"default":"Pixel Media"},
+    "minimumSize":{"width":270,"height":380},
+    "preferredDockedSize":{"width":320,"height":500},
+    "preferredFloatingSize":{"width":340,"height":540}
+  }]
+}

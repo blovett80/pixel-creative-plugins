@@ -68,3 +68,19 @@ test('Sketch command inserts a layer and releases its fiber',async()=>{
  vm.runInNewContext(fs.readFileSync('sketch/PixelMedia.sketchplugin/Contents/Sketch/main.js','utf8'),global);
  global.onGenerate();await ready;assert.equal(doc.layer.parent.id,'p');assert.equal(doc.layer.selected,true);
 });
+test('Photoshop panel writes a temporary file, opens it modally and deletes it',async()=>{
+ const fields={};
+ for(const id of ['generate','resume','receipt','service','key','ratio','prompt','info','paid']){
+   fields[id]={value:opts[id]||'',addEventListener(event,callback){this[event]=callback}};
+ }
+ const events=[];
+ const entry={write:async()=>events.push('write'),delete:async()=>events.push('cleanup')};
+ const mocks={photoshop:{core:{executeAsModal:async f=>{events.push('modal');await f()}},app:{open:async e=>{assert.equal(e,entry);events.push('open')}}},uxp:{storage:{formats:{binary:'binary'},localFileSystem:{getTemporaryFolder:async()=>({createFile:async()=>entry})}}}};
+ const api=io(q,q,done);
+ const host={require:k=>mocks[k],document:{getElementById:id=>fields[id]},
+ fetch:(url,cfg)=>url.endsWith('.png')?{status:200,arrayBuffer:()=>Buffer.from([137,80,78,71])}:api.fetch(url,cfg)};
+ vm.runInNewContext(core+'\n'+fs.readFileSync('photoshop/panel.js','utf8'),host);
+ await fields.generate.click();
+ assert.deepEqual(events,['write','modal','open','cleanup']);assert.equal(fields.key.value,'');
+ assert.equal(fields.receipt.value,'gen_one');
+});

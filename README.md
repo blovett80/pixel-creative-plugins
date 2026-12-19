@@ -16,3 +16,11 @@ The plugin sends the prompt and settings directly to the chosen service. It neve
 ## Development
 
 Run `node build.mjs` to refresh the bundled client and `node --test tests/*.test.cjs` to test. The Sketch tests simulate the native host and provider APIs. This preview has not been tested inside Sketch or with paid generation. Report issues without keys or signed media URLs at https://github.com/blovett80/pixel-creative-plugins/issues.
+
+## Photoshop, Figma, FigJam and Canva development previews
+
+[Development downloads](https://github.com/blovett80/pixel-creative-plugins/releases/tag/editors-v0.1.0) · [Setup, permissions and limitations](DEVELOPMENT.md)
+
+Photoshop uses a UXP panel. Figma, FigJam and Canva use a local Node.js helper that keeps provider credentials outside the editor. These are unsigned development builds for still images. They require host validation and are not available in the respective marketplaces.
+
+From the repository root run `node build.mjs` then `node --test tests/*.test.cjs`. In browser run `npm ci`, `npm test`, `npm run build` and `node --test helper.test.mjs`. The helper test temporarily binds loopback port 4819.

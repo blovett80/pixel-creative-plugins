@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import {readFileSync,writeFileSync,copyFileSync,mkdirSync} from 'node:fs';
+for(const folder of ['canva','figma'])mkdirSync('dist/'+folder,{recursive:true});
+const bundle=async entry=> (await build({entryPoints:[entry],bundle:true,write:false,target:'es2017',format:'iife'})).outputFiles[0].text;
+writeFileSync('dist/canva/app.js',await bundle('canva.ts'));
+writeFileSync('dist/figma/code.js',await bundle('figma.ts'));
+writeFileSync('dist/figma/ui.html','<!doctype html><body><script>'+await bundle('figma-ui.ts')+'</script></body>');
+writeFileSync('dist/figma/manifest.json',JSON.stringify({name:'Pixel Media',api:'1.0.0',editorType:['figma','figjam'],main:'code.js',ui:'ui.html',documentAccess:'dynamic-page',networkAccess:{allowedDomains:['none'],devAllowedDomains:['http://127.0.0.1:4819']}},null,2));
+writeFileSync('dist/media.mjs',readFileSync('../client.js','utf8')+'\nexport {generateImage,getImage};\n');
+copyFileSync('helper.mjs','dist/helper.mjs');

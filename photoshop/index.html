@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><style>
+body{padding:12px;overflow:auto}sp-textfield,sp-textarea,sp-picker{display:block;width:100%;margin:6px 0 12px}sp-body{margin:6px 0}sp-button{margin:8px 5px 8px 0}sp-checkbox{display:block;margin:8px 0}
+</style></head><body>
+<sp-heading size="S">Create an image</sp-heading>
+<sp-picker id="service" value="Pixel Router"><sp-menu slot="options"><sp-menu-item value="Pixel Router" selected>Pixel Router</sp-menu-item><sp-menu-item value="PixelDojo">PixelDojo</sp-menu-item></sp-menu></sp-picker>
+<sp-textfield id="key" type="password" placeholder="API key for this request"></sp-textfield>
+<sp-textarea id="prompt" placeholder="Describe your image" multiline></sp-textarea>
+<sp-picker id="ratio" value="16:9"><sp-menu slot="options"><sp-menu-item value="16:9" selected>Landscape • 16:9</sp-menu-item><sp-menu-item value="1:1">Square • 1:1</sp-menu-item><sp-menu-item value="9:16">Portrait • 9:16</sp-menu-item></sp-menu></sp-picker>
+<sp-body size="S">Your prompt goes to the selected service. Pixel Router caps each image at USD 0.25. PixelDojo charges credits. Test keys return samples.</sp-body>
+<sp-checkbox id="paid">Allow one paid generation</sp-checkbox>
+<sp-button id="generate" variant="cta">Generate</sp-button>
+<sp-divider></sp-divider>
+<sp-textfield id="receipt" placeholder="Job ID to resume"></sp-textfield>
+<sp-button id="resume" variant="secondary">Resume</sp-button>
+<sp-body id="info">Results open in a new document.</sp-body>
+<script src="client.js"></script><script src="panel.js"></script></body></html>
