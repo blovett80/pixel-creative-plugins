@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+id = "pixel_media"
+version = "1.0.0"
+name = "Pixel Media"
+tagline = "Generate images and clips with PixelDojo or PixelRouter"
+maintainer = "PixelDojo <support@pixeldojo.ai>"
+type = "add-on"
+website = "https://github.com/blovett80/pixel-creative-plugins/blob/main/BLENDER.md"
+tags = ["3D View", "Import-Export"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+[permissions]
+network = "Send prompts, check jobs and download media"
+files = "Save generated media in the selected output folder"
+[build]
+paths_exclude_pattern = ["__pycache__/", "*.pyc", ".*"]

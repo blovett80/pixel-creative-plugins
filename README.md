@@ -2,6 +2,12 @@
 
 Generate still images with PixelDojo or Pixel Router inside your design tool. Bring your own provider account. These are independent community integrations.
 
+## Blender
+
+[Download Pixel Media for Blender](https://github.com/blovett80/pixel-creative-plugins/releases/download/blender-v1.0.0/pixel_media-1.0.0.zip) · [Installation, costs and tests](BLENDER.md)
+
+Import local references and clips offline or submit and retrieve image and video jobs from either provider in the 3D Viewport sidebar.
+
 ## Photoshop and Premiere
 
 [Download the independent Adobe preview installers](https://github.com/blovett80/pixel-creative-plugins/releases/tag/adobe-preview-1.0.0). Download the CCX for your editor and double-click it with Creative Cloud Desktop installed. Use the Plugins menu to find the panel labeled Preview. Open the included offline example first. These builds have separate IDs from the pending Adobe Marketplace submissions. Remove the Preview if you later install a Marketplace edition.
@@ -13,7 +19,7 @@ Both use provider keys and require separate authorization for paid generation. T
 
 ## Sketch for macOS
 
-[Download the Sketch plugin](https://github.com/blovett80/pixel-creative-plugins/releases/latest/download/PixelMedia.sketchplugin.zip). Unzip it, double-click PixelMedia.sketchplugin, and open a Sketch document.
+[Download the Sketch plugin](https://github.com/blovett80/pixel-creative-plugins/releases/download/sketch-v0.1.0/PixelMedia.sketchplugin.zip). Unzip it, double-click PixelMedia.sketchplugin, and open a Sketch document.
 
 1. Choose **Plugins → Pixel Media → Generate Image**. Select a service and frame. Enter a prompt and your API key.
 2. Start with a [Pixel Router sandbox key](https://pixelrouter.ai/dashboard?mode=sandbox&tab=keys) for simulated results. Live keys spend real funds. Auto routing quotes the chosen model twice and caps each image at USD 0.25 or the first quote, whichever is lower. [PixelDojo](https://pixeldojo.ai/api-platform/api-keys) uses P-Image at the [current credit rate](https://pixeldojo.ai/api/v1/models). The Router cap applies only to Router.
