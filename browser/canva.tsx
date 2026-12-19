@@ -1,3 +1,4 @@
+import {prepareDesignEditor} from '@canva/intents/design';
 import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {AppI18nProvider} from '@canva/app-i18n-kit';
@@ -77,4 +78,6 @@ function App(){
  </Text></div>
  </Rows></div>;
 }
-createRoot(document.body.appendChild(document.createElement('div'))).render(<AppI18nProvider><AppUiProvider><App/></AppUiProvider></AppI18nProvider>);
+prepareDesignEditor({render:async()=>{
+ createRoot(document.body.appendChild(document.createElement('div'))).render(<AppI18nProvider><AppUiProvider><App/></AppUiProvider></AppI18nProvider>);
+}});
