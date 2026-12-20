@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=pixel_import
+X-Python-2-Compatible=false
+Name=Pixel Image Import
+Comment=Open a finished PixelDojo or PixelRouter image without credentials

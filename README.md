@@ -1,5 +1,7 @@
 # Pixel Media
 
+[Import a finished image into GIMP 3, Krita, Inkscape or LazPaint](raster/README.md) · [Download independent preview plugins](https://github.com/blovett80/pixel-creative-plugins/releases/tag/raster-v0.1.0)
+
 [After Effects, DaVinci Resolve, Final Cut Pro, OBS Studio and Adobe Express](EDITORS.md) · [Editor downloads](https://github.com/blovett80/pixel-creative-plugins/releases/tag/editors-v1.1.0)
 
 Generate, edit or upscale images with PixelDojo or Pixel Router. Supported video tools also create clips from text or animate a still. Use your own provider account for generation or try the bundled samples. These are independent community integrations.

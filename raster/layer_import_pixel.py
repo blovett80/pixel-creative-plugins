@@ -1,0 +1,29 @@
+# Layer > Import PixelDojo or PixelRouter image
+# SPDX-License-Identifier: MIT
+# Paste a finished image link. Only that link is fetched. No keys are needed.
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from lazpaint import dialog, layer
+from pixel_result import fetch_image
+
+
+def main():
+    link = dialog.input_text("PixelDojo or PixelRouter image URL (no API keys):")
+    if not link:
+        return
+    try:
+        suffix, data = fetch_image(link)
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / ("result" + suffix)
+            path.write_bytes(data)
+            if not layer.add_from_file(str(path)):
+                dialog.show_message("LazPaint could not load this image as a layer.")
+    except ValueError as error:
+        dialog.show_message(str(error))
+    except OSError:
+        dialog.show_message("Could not create the temporary image.")
+
+
+if __name__ == "__main__":
+    main()

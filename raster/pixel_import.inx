@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>Import PixelDojo or PixelRouter Image</name>
+  <id>ai.pixeldojo.importresult</id>
+  <label>Choose a completed job JSON file. Apply downloads the first image from the provider and embeds it in the active layer. Never use a key file.</label>
+  <param name="receipt" type="path" mode="file" filetypes="json" gui-text="Image result"/>
+  <effect needs-live-preview="false">
+    <object-type>all</object-type>
+    <effects-menu><submenu name="Images"/></effects-menu>
+  </effect>
+  <script><command location="inx" interpreter="python">pixel_svg.py</command></script>
+</inkscape-extension>
