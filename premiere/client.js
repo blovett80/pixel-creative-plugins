@@ -1,4 +1,4 @@
-// Premiere video and image requests.
+// Shared media generation for the Premiere and editor clients.
 async function generateMedia(opts, io) {
   const { service, prompt, ratio, key, receipt } = opts;
   const kind=opts.kind;
@@ -29,22 +29,40 @@ async function generateMedia(opts, io) {
   let row, id=receipt;
   const valid=id=>typeof id==='string' && /^[A-Za-z0-9_-]{1,180}$/.test(id);
   if (!id) {
-    if (!prompt.trim() || !['16:9','9:16','1:1'].includes(ratio)) throw Error('Enter a prompt and choose a frame.');
+    const reference=(opts.reference||'').trim();
+    const upscale=opts.upscale===true;
+    if (upscale && (!reference || kind!=='image')) throw Error('Upscaling needs an image URL.');
+    if (reference) {
+      if (sandbox) throw Error('Custom references require a live key.');
+      if(!/^https:\/\/(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s#\\]*$/i.test(reference)||reference.length>2048) throw Error('Use a public HTTPS image URL.');
+    }
+    if ((!upscale && !prompt.trim()) || !['16:9','9:16','1:1'].includes(ratio)) throw Error('Enter a prompt and choose a frame.');
     if (!sandbox && opts.approved!==true) throw Error('Confirm the paid request.');
-    const body={prompt:prompt.trim(),aspect_ratio:ratio};
+    let body={prompt:prompt.trim(),aspect_ratio:ratio};
+    let model='p-'+kind;
+    if (reference && router) {
+      body.reference_images=[reference];
+      if(upscale) body={operation:'upscale',resolution:'4mp',reference_images:[reference]};
+    } else if (reference && upscale) {
+      model='p-image-upscale';
+      body={image:reference,target:4};
+    } else if (reference && kind==='image') {
+      model='p-image-edit';
+      body.images=[reference];
+    } else if(reference) body.image=reference;
     if (router) {
-      Object.assign(body,{type:kind,model:'auto',max_cost:kind==='video'?2:0.25});
+      Object.assign(body,{type:kind,model:upscale?'pruna/p-image':'auto',max_cost:kind==='video'?2:0.25});
       for (let n=0;n<2;n++) {
         const q=await api('quotes',body);
         if (q.type!==kind|| !/^[\w.-]+\/[\w.-]+$/.test(q.model) ||
-            (n===1 && q.model!==body.model) || !Number.isFinite(q.cost_usd) ||
+            (body.model!=='auto' && q.model!==body.model) || !Number.isFinite(q.cost_usd) ||
             q.cost_usd<0 || q.cost_usd>body.max_cost) throw Error('Unexpected quote or cost above the limit.');
         body.model=q.model;
         body.max_cost=q.cost_usd || Math.min(body.max_cost,0.000001);
       }
     }
     if(kind==='video' && !router) Object.assign(body,{duration:5,resolution:'720p'});
-    row=await api(router?'generations':'models/p-'+kind+'/run',body,true);
+    row=await api(router?'generations':'models/'+model+'/run',body,true);
     id=router?row.id:row.jobId;
     if (!valid(id)) throw Error('Missing job ID. Check activity before submitting again.');
     io.remember(id);
@@ -84,3 +102,6 @@ async function getMedia(url, transport, kind) {
   if (b[0]===82 && b[1]===73 && b[8]===87 && b[9]===69) return {bytes,ext:'webp'};
   throw Error('Expected PNG, JPEG or WebP.');
 }
+
+function generateImage(opts,io){return generateMedia(Object.assign({},opts,{kind:'image'}),io);}
+function getImage(url,transport){return getMedia(url,transport,'image');}

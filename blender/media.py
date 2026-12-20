@@ -82,21 +82,38 @@ def lookup(key, job_id):
     )
 
 
-def submit(key, prompt, kind, ratio, allow_live=False, cap=0.25):
+def submit(
+    key, prompt, kind, ratio, allow_live=False, cap=0.25, reference="", upscale=False
+):
     if not key or (not key.startswith("pr_test_") and allow_live is not True):
         raise ValueError("Enable paid requests explicitly or use a Router test key")
     if (
         kind not in ("image", "video")
         or ratio not in ("16:9", "9:16", "1:1")
-        or not prompt.strip()
+        or (not upscale and not prompt.strip())
+        or (upscale and (kind != "image" or not reference))
     ):
         raise ValueError("Check generation inputs")
+    if reference and (
+        key.startswith("pr_test_")
+        or len(reference) > 2048
+        or not re.fullmatch(
+            r"https://(?:[a-z0-9-]+\.)+[a-z]{2,}/[^\s#\\]*", reference, re.I
+        )
+    ):
+        raise ValueError("Use a live key and public HTTPS image URL")
     body = dict(prompt=prompt, aspect_ratio=ratio)
     if key.startswith("pr_"):
         cap = float(cap)
         if not math.isfinite(cap) or cap <= 0:
             raise ValueError("Set a positive USD limit")
-        body.update(type=kind, model="auto", max_cost=cap)
+        if upscale:
+            body = dict(operation="upscale", resolution="4mp")
+        if reference:
+            body["reference_images"] = [reference]
+        body.update(
+            type=kind, model="pruna/p-image" if upscale else "auto", max_cost=cap
+        )
         for _ in range(2):
             q = request(key, "quotes", body)
             price = q.get("cost_usd")
@@ -113,6 +130,14 @@ def submit(key, prompt, kind, ratio, allow_live=False, cap=0.25):
         path = "generations"
     else:
         path = "models/p-" + kind + "/run"
+        if upscale:
+            path = "models/p-image-upscale/run"
+            body = dict(image=reference, target=4)
+        elif reference and kind == "image":
+            path = "models/p-image-edit/run"
+            body["images"] = [reference]
+        elif reference:
+            body["image"] = reference
         if kind == "video":
             body.update(duration=5, resolution="720p")
     return result(key, request(key, path, body, str(uuid.uuid4())))

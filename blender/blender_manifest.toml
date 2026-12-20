@@ -1,6 +1,6 @@
-schema_version = "1.0.0"
+schema_version = "1.1.0"
 id = "pixel_media"
-version = "1.0.0"
+version = "1.1.0"
 name = "Pixel Media"
 tagline = "Generate images and clips with PixelDojo or PixelRouter"
 maintainer = "PixelDojo <support@pixeldojo.ai>"

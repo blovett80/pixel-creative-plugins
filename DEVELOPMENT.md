@@ -1,6 +1,6 @@
 # Pixel Media editor previews
 
-These builds generate still images from text. They are development packages for testing, with no store approvals or assigned store IDs. They do not require a Pixel Studio desktop installation. The design itself stays with the editor. Your prompt and format are sent to the selected service. Image bytes are delivered to your editor and may sync with its cloud.
+Choose image, edit, upscale, video or animate in the browser panels. Edit, upscale and animate send a public HTTPS image URL to the provider. Video placement depends on editor support, account permissions and browser access to the clip. They are development packages for testing, with no store approvals or assigned store IDs. They do not require a Pixel Studio desktop installation. The design itself stays with the editor. Your prompt and format are sent to the selected service. Image bytes are delivered to your editor and may sync with its cloud.
 
 ## Photoshop
 
@@ -18,7 +18,7 @@ These previews use Node.js 20 or later on the same computer. Only the helper rec
 
 ## Costs and restrictions
 
-Live generation through the helper requires both PIXEL_ALLOW_LIVE=yes when starting it and approval for each generation in the editor. Pixel Router Auto uses two quotes and caps each still at USD 0.25. PixelDojo P-Image bills credits at the [published rate](https://pixeldojo.ai/api/v1/models), independently of the Router cap. A live job can incur charges even if the editor fails to import it. The Photoshop panel and helper accept downloads only from pixelrouter.ai, pixeldojo.ai, temp.pixeldojo.ai and cdn.pixeldojo.ai. If a result uses a different supplier hostname, retrieve it through the provider dashboard. Generated files are limited to 32 MB.
+Live generation through the helper requires both PIXEL_ALLOW_LIVE=yes when starting it and approval for each generation in the editor. Pixel Router Auto uses two quotes and caps each still at USD 0.25 and each video at USD 2. PixelDojo P-Image bills credits at the [published rate](https://pixeldojo.ai/api/v1/models), independently of the Router cap. A live job can incur charges even if the editor fails to import it. The Photoshop panel and helper accept downloads only from pixelrouter.ai, pixeldojo.ai, temp.pixeldojo.ai and cdn.pixeldojo.ai. If a result uses a different supplier hostname, retrieve it through the provider dashboard. The helper accepts up to 32 MiB for a still or 128 MiB for a clip.
 
 SDK type checks and simulated editor tests passed. Native app sessions, live API calls, and marketplace packaging remain unverified. The localhost workflow is for development. Public web editor distribution needs a production connection and vendor review.
 

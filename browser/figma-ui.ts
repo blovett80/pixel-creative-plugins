@@ -7,6 +7,6 @@ mount(async data=>{
      window.onmessage=null;
      if(e.data.pluginMessage.inserted)resolve();else reject();
    };
-   parent.postMessage({pluginMessage:{bytes}},'*');
+   parent.postMessage({pluginMessage:{bytes,video:data.mime==="video/mp4"}},'*');
  });
 });

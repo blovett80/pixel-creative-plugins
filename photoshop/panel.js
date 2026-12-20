@@ -26,12 +26,12 @@ async function render(resume){
   if(el('generate').disabled) return;
   const receipt=resume?el('receipt').value.trim():'';
   if(resume && !receipt){el('info').textContent='Enter a job ID first.';return;}
-  const opts={service,key:el('key').value.trim(),prompt:el('prompt').value,
+  const opts={reference:resume?'':el('reference').value.trim(),upscale:!resume&&el('upscale').checked===true,service,key:el('key').value.trim(),prompt:el('prompt').value,
     ratio,approved:el('paid').checked===true,receipt};
   el('paid').checked=false;
   el('key').value='';
   el('info').textContent='Waiting for the provider…';
-  const controls=['generate','resume','router','dojo','sample','receipt'];
+  const controls=['reference','upscale','generate','resume','router','dojo','sample','receipt'];
   controls.forEach(id=>el(id).disabled=true);
   const transport=(url,options)=>fetch(url,options);
   try{
@@ -55,6 +55,7 @@ choices({router:'Pixel Router',dojo:'PixelDojo'},value=>{
   if(service===value)return;
   service=value;
   el('key').value='';el('paid').checked=false;el('receipt').value='';
+  el('reference').value='';el('upscale').checked=false;
   el('billing').textContent=value==='PixelDojo'?'PixelDojo receives your prompt and bills P-Image credits. The Router price cap does not apply.':'Pixel Router receives your prompt. Live images cost up to USD 0.25 each. Test keys return samples.';
 });
 choices({wide:'16:9',square:'1:1',tall:'9:16'},value=>{ratio=value;});

@@ -2,7 +2,7 @@
   "name": "pixel-media-editors",
   "version": "1.0.0",
   "scripts": {
-    "test": "tsc --noEmit --strict --target es2020 --moduleResolution node --skipLibCheck --esModuleInterop --jsx react canva.tsx canva-dev.ts figma-ui.ts figma-import.ts && tsc --noEmit --target es2020 --types @figma/plugin-typings --lib ES2020 --strict --skipLibCheck figma.ts",
+    "test": "tsc --noEmit --strict --target es2020 --moduleResolution node --skipLibCheck --esModuleInterop --jsx react canva.tsx canva-dev.ts figma-ui.ts figma-import.ts express.ts && tsc --noEmit --target es2020 --types @figma/plugin-typings --lib ES2020 --strict --skipLibCheck figma.ts",
     "build": "node build.mjs && formatjs extract canva.tsx --additional-component-names Message --out-file dist/canva/strings.json"
   },
   "keywords": [],

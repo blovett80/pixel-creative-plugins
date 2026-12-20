@@ -1,6 +1,6 @@
 import http from 'node:http';
 import {randomBytes,randomUUID} from 'node:crypto';
-import {generateImage,getImage} from './media.mjs';
+import {generateMedia,getMedia} from './media.mjs';
 import {pathToFileURL} from 'node:url';
 const origins=/^(null|https:\/\/(?:www\.figma\.com|[a-z0-9-]+\.canva-apps\.com|www\.canva\.com)|http:\/\/localhost:8080)$/;
 export function makeHelper(token,env,transport=fetch){
@@ -26,16 +26,16 @@ export function makeHelper(token,env,transport=fetch){
     try {
       let input='';req.setEncoding('utf8');
       for await (const part of req)input+=part;
-      const {service,prompt,ratio,receipt,approved}=JSON.parse(input);
+      const {service,prompt,ratio,receipt,approved,kind='image',reference,upscale}=JSON.parse(input);
       const key=service==='Pixel Router'?env.PIXELROUTER_API_KEY:env.PIXELDOJO_API_KEY;
       if(!key)return fail(400,'Set the selected provider key and restart the helper.');
       if(!receipt&&!key.startsWith('pr_test_')&&env.PIXEL_ALLOW_LIVE!=='yes')return fail(403,'Live generation is disabled in the helper.');
       const io={fetch:transport,uuid:randomUUID,remember:value=>{id=value;console.log('Resume ID:',id);},wait:ms=>new Promise(r=>setTimeout(r,ms))};
-      const result=await generateImage({service,prompt,ratio,receipt,approved,key},io);
+      const result=await generateMedia({service,prompt,ratio,receipt,approved,key,kind,reference,upscale},io);
       id=result.id;
       if(!/^https:\/\/(pixelrouter\.ai|(?:temp\.|cdn\.)?pixeldojo\.ai)\//.test(result.url))throw Error('Unsupported media host.');
-      const file=await getImage(result.url,transport);
-      res.end(JSON.stringify({id,sandbox:result.sandbox,mime:file.ext==='jpg'?'image/jpeg':'image/'+file.ext,base64:Buffer.from(file.bytes).toString('base64')}));
+      const file=await getMedia(result.url,transport,kind);
+      res.end(JSON.stringify({id,sandbox:result.sandbox,url:kind==='video'?result.url:undefined,mime:kind==='video'?'video/mp4':file.ext==='jpg'?'image/jpeg':'image/'+file.ext,base64:Buffer.from(file.bytes).toString('base64')}));
     } catch(e){
       fail(400,'Check provider activity and settings before retrying.'+(id?' Resume ID: '+id:''));
     } finally {busy=false;}

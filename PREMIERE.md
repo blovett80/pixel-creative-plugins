@@ -1,5 +1,7 @@
 # PixelDojo and Pixel Router Video
 
+[Version 1.1 reference image and upscale controls](EDITORS.md#other-editors-and-updates)
+
 Create a clip or still, save it and import it into a Premiere project. The panel requires Premiere 25.6 or later. Installation is free. Live generation is paid.
 
 ## Getting started

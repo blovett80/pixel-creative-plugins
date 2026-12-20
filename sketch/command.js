@@ -10,7 +10,7 @@ function startPixel(resume) {
   dialog.setMessageText(resume?'Resume an image':'Generate an image');
   dialog.setInformativeText(resume?'Use the same service and key. No new generation will be submitted.':
     'Your prompt goes to the selected provider. PixelDojo bills credits. Pixel Router caps each image at USD 0.25. Test keys return samples.');
-  const box=NSView.alloc().initWithFrame(NSMakeRect(0,0,350,114));
+  const box=NSView.alloc().initWithFrame(NSMakeRect(0,0,350,resume?114:144));
   function field(type,y,hint) {
     const v=type.alloc().initWithFrame(NSMakeRect(0,y,350,26));
     v.setPlaceholderString(hint);
@@ -20,10 +20,11 @@ function startPixel(resume) {
   const choice=NSPopUpButton.alloc().initWithFrame_pullsDown(NSMakeRect(0,85,350,26),false);
   choice.addItemsWithTitles(['Pixel Router','PixelDojo']);
   box.addSubview(choice);
+  const ref=resume?null:field(NSTextField,114,'Optional public image URL sent to provider');
   const text=field(NSTextField,56,resume?'Job ID':'Describe the image');
   const secret=field(NSSecureTextField,27,'API key • not saved');
   const frame=NSPopUpButton.alloc().initWithFrame_pullsDown(NSMakeRect(0,0,350,25),false);
-  frame.addItemsWithTitles(['16:9','1:1','9:16']);
+  frame.addItemsWithTitles(['16:9','1:1','9:16','Upscale to 4 MP']);
   if(!resume) box.addSubview(frame);
   if(resume) {
     const last=settings.settingForKey('pixelLastImage');
@@ -46,7 +47,7 @@ function startPixel(resume) {
     uuid:()=>String(NSUUID.UUID().UUIDString()),
     remember:id=>settings.setSettingForKey('pixelLastImage',{service,id})};
   sketch.UI.message('Pixel Media • Requesting image…');
-  generateImage({service,key,prompt:input,receipt:resume?input:null,ratio:String(frame.titleOfSelectedItem()),approved:true},io)
+  generateImage({service,key,reference:ref?String(ref.stringValue()).trim():'',upscale:!resume&&String(frame.titleOfSelectedItem())==='Upscale to 4 MP',prompt:input,receipt:resume?input:null,ratio:String(frame.titleOfSelectedItem()),approved:true},io)
     .then(result=>getImage(result.url,fetcher))
     .then(file=>{
       const current=sketch.getSelectedDocument();

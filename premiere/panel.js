@@ -34,12 +34,12 @@ async function render(resume){
   if(el('generate').disabled) return;
   const receipt=resume?el('receipt').value.trim():'';
   if(resume && !receipt){el('info').textContent='Enter a job ID first.';return;}
-  const opts={kind,service,key:el('key').value.trim(),prompt:el('prompt').value,
+  const opts={reference:resume?'':el('reference').value.trim(),upscale:!resume&&el('upscale').checked===true,kind,service,key:el('key').value.trim(),prompt:el('prompt').value,
     ratio,approved:el('paid').checked===true,receipt};
   el('paid').checked=false;
   el('key').value='';
   el('info').textContent='Waiting for the provider…';
-  const controls=['generate','resume','video','image','router','dojo','sample','receipt'];
+  const controls=['reference','upscale','generate','resume','video','image','router','dojo','sample','receipt'];
   controls.forEach(id=>el(id).disabled=true);
   const transport=(url,options)=>fetch(url,options);
   try{
@@ -65,6 +65,7 @@ choices({router:'Pixel Router',dojo:'PixelDojo'},value=>{
   if(service===value)return;
   service=value;
   el('key').value='';el('paid').checked=false;el('receipt').value='';
+  el('reference').value='';el('upscale').checked=false;
   el('billing').textContent=value==='PixelDojo'?'PixelDojo bills credits for P-Image or five seconds of 720p P-Video. No Router cap.':'Pixel Router receives your prompt. Live limits are USD 2 per clip and USD 0.25 per still.';
 });
 choices({video:'video',image:'image'},value=>{kind=value;el('receipt').value='';el('paid').checked=false;});

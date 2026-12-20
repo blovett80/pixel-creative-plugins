@@ -1,6 +1,10 @@
 # Pixel Media for Blender
 
-[Download the extension ZIP](https://github.com/blovett80/pixel-creative-plugins/releases/download/blender-v1.0.0/pixel_media-1.0.0.zip). In Blender 4.2 or newer, open Edit → Preferences → Get Extensions. Choose Install from Disk in the dropdown and select the ZIP without extracting it. Enable Pixel Media if prompted. In the 3D Viewport press N and select the Pixel Media tab.
+[Download the extension ZIP](https://github.com/blovett80/pixel-creative-plugins/releases/download/editors-v1.1.0/pixel_media-1.1.0.zip). In Blender 4.2 or newer, open Edit → Preferences → Get Extensions. Choose Install from Disk in the dropdown and select the ZIP without extracting it. Enable Pixel Media if prompted. In the 3D Viewport press N and select the Pixel Media tab.
+
+## Repository updates
+
+For Blender’s update checks, add `https://raw.githubusercontent.com/blovett80/pixel-creative-plugins/main/updates/index.json` as a remote extension repository and install from it. Use one installation method to avoid duplicate panels. Online access is required. The index includes archive size and SHA-256.
 
 ## Work offline
 
@@ -13,7 +17,7 @@ Choose **Import Reference or Clip** to open your own PNG, JPEG, WebP or MP4. You
 3. Choose **Submit Generation** once. Keep the returned job ID. Blender may pause during network requests. If a submission times out, check the provider dashboard before retrying since the job may already be billed.
 4. Select an output folder and choose **Check and Import**. If pending, check again later. Each successful import creates a separate local file. Clear the ID before a new generation. Use **Clear Key** after use.
 
-Only the prompt and settings or job ID go to the selected provider. Scene contents stay local. Keys are held in session settings. Downloads use separate requests without API keys, restricted to pixelrouter.ai, pixeldojo.ai, cdn.pixeldojo.ai and temp.pixeldojo.ai. Other hosts, redirects and files over 32 MiB for stills or 256 MiB for video require manual retrieval. [PixelDojo privacy](https://pixeldojo.ai/privacy) · [PixelRouter privacy](https://pixelrouter.ai/privacy).
+For an edit or image-to-video job, provide a public HTTPS image URL with a live key. Choose Upscale in image mode to target 4 MP without a prompt. The optional URL, prompt and settings or job ID go to the selected provider. Scene contents stay local. Keys are held in session settings. Downloads use separate requests without API keys, restricted to pixelrouter.ai, pixeldojo.ai, cdn.pixeldojo.ai and temp.pixeldojo.ai. Other hosts, redirects and files over 32 MiB for stills or 256 MiB for video require manual retrieval. [PixelDojo privacy](https://pixeldojo.ai/privacy) · [PixelRouter privacy](https://pixelrouter.ai/privacy).
 
 ## Verification and licensing
 

@@ -57,12 +57,12 @@ test('download never sends provider authorization',async()=>{
 test('Sketch command inserts a layer and releases its fiber',async()=>{
  const doc={id:'a',selectedPage:{id:'p'},selectedLayers:{layers:[],clear(){}},centerOnLayer(layer){this.layer=layer}};
  const sketch={getSelectedDocument:()=>doc,Image:class{constructor(opts){Object.assign(this,opts)} resizeToOriginalSize(){}},UI:{message(){},alert(title,message){throw Error(message)}}};
- const mock=(fields={})=>({alloc:()=>({init:()=>fields,initWithFrame:()=>fields,initWithFrame_pullsDown:()=>fields,initWithData:()=>true})});
+ const mock=(fields={})=>({alloc:()=>({init:()=>fields,initWithFrame:()=>({...fields}),initWithFrame_pullsDown:()=>fields,initWithData:()=>true})});
  let finish;const ready=new Promise(r=>finish=r);
  const box=mock({addSubview(){}}),menu=()=>{let selection;return {addItemsWithTitles(items){selection=items[0]},titleOfSelectedItem:()=>selection}};
  const api=io(q,q,done);
  const global={NSMakeRect(){},NSView:box,NSAlert:mock({setMessageText(){},setInformativeText(){},setAccessoryView(){},addButtonWithTitle(){},runModal(){return 1000}}),
- NSPopUpButton:{alloc:()=>({initWithFrame_pullsDown:menu})},NSTextField:mock({setPlaceholderString(){},stringValue:()=> 'Sky'}),NSSecureTextField:mock({setPlaceholderString(){},stringValue:()=>key}),NSUUID:{UUID:()=>({UUIDString:()=> 'uuid'})},NSImage:mock(),
+ NSPopUpButton:{alloc:()=>({initWithFrame_pullsDown:menu})},NSTextField:mock({setPlaceholderString(s){this.ref=s.startsWith('Optional')},stringValue(){return this.ref?'':'Sky'}}),NSSecureTextField:mock({setPlaceholderString(){},stringValue:()=>key}),NSUUID:{UUID:()=>({UUIDString:()=> 'uuid'})},NSImage:mock(),
  require:name=>({'sketch':sketch,'sketch/async':{createFiber:()=>({cleanup:finish})},'sketch/settings':{setSettingForKey(){}}})[name],
  fetch:(url,cfg)=>url.endsWith('.png')?{status:200,arrayBuffer:()=>Object.assign(Buffer.from([137,80,78,71]),{toNSData(){}})}:api.fetch(url,cfg)};
  vm.runInNewContext(fs.readFileSync('sketch/PixelMedia.sketchplugin/Contents/Sketch/main.js','utf8'),global);
@@ -70,7 +70,7 @@ test('Sketch command inserts a layer and releases its fiber',async()=>{
 });
 test('Photoshop panel writes a temporary file, opens it modally and deletes it',async()=>{
  const fields={};
- for(const id of ['router','dojo','wide','square','tall','billing','preview','sample','generate','resume','receipt','service','key','ratio','prompt','info','paid']){
+ for(const id of ['router','dojo','wide','square','tall','billing','preview','sample','generate','resume','receipt','service','key','ratio','prompt','reference','upscale','info','paid']){
    fields[id]={value:opts[id]||'',addEventListener(event,callback){this[event]=callback}};
  }
  const events=[];

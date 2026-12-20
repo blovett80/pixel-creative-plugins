@@ -21,6 +21,10 @@ class PixelSettings(bpy.types.PropertyGroup):
         options={"SKIP_SAVE"},
     )
     secret: StringProperty(name="API key", subtype="PASSWORD", options={"SKIP_SAVE"})
+    reference: StringProperty(
+        name="Public image URL supplied to provider", maxlen=2048, options={"SKIP_SAVE"}
+    )
+    upscale: BoolProperty(name="Upscale image to 4 MP", options={"SKIP_SAVE"})
     prompt: StringProperty(name="Prompt", maxlen=3000, options={"SKIP_SAVE"})
     kind: EnumProperty(
         name="Media",
@@ -126,6 +130,8 @@ class PIXELMEDIA_OT_action(bpy.types.Operator):
                     p.ratio,
                     approved,
                     2 if p.kind == "video" else 0.25,
+                    p.reference.strip(),
+                    p.kind == "image" and p.upscale,
                 )
                 p.job = row["job_id"]
                 self.report(
@@ -181,6 +187,9 @@ class PIXELMEDIA_PT_panel(bpy.types.Panel):
         ui.prop(p, "kind")
         ui.prop(p, "ratio")
         ui.prop(p, "prompt")
+        ui.prop(p, "reference")
+        if p.kind == "image":
+            ui.prop(p, "upscale")
         sandbox = p.service == "router" and p.secret.startswith("pr_test_")
         ui.label(
             text=(
@@ -203,7 +212,13 @@ class PIXELMEDIA_PT_panel(bpy.types.Panel):
             ui.label(text="Online access disabled", icon="INFO")
         row = ui.row()
         row.enabled = bpy.app.online_access and bool(
-            p.prompt.strip() and p.secret and not p.job.strip() and (sandbox or p.paid)
+            (
+                p.prompt.strip()
+                or (p.kind == "image" and p.upscale and p.reference.strip())
+            )
+            and p.secret
+            and not p.job.strip()
+            and (sandbox or p.paid)
         )
         row.operator("pixel_media.action", text="Submit Generation").action = "Submit"
         ui.separator()

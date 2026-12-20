@@ -1,0 +1,32 @@
+{
+  "version": "v1",
+  "blocklist": [],
+  "assetlib_auth_method": "PER_LIBRARY",
+  "data": [
+    {
+      "schema_version": "1.1.0",
+      "id": "pixel_media",
+      "name": "Pixel Media",
+      "tagline": "Generate images and clips with PixelDojo or PixelRouter",
+      "version": "1.1.0",
+      "type": "add-on",
+      "maintainer": "PixelDojo <support@pixeldojo.ai>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://github.com/blovett80/pixel-creative-plugins/blob/main/BLENDER.md",
+      "permissions": {
+        "network": "Send prompts, check jobs and download media",
+        "files": "Save generated media in the selected output folder"
+      },
+      "tags": [
+        "3D View",
+        "Import-Export"
+      ],
+      "archive_url": "https://github.com/blovett80/pixel-creative-plugins/releases/download/editors-v1.1.0/pixel_media-1.1.0.zip",
+      "archive_size": 154300,
+      "archive_hash": "sha256:05bdb2e9d4f0957d8facee2412ce4c7a8d84047b6fdf6df7ffb6f2827ef4a325"
+    }
+  ]
+}

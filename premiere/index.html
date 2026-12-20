@@ -30,6 +30,9 @@ main{max-width:348px;background:#1d292e;border-radius:14px;padding:16px}
 <label for="key">API key</label><input type="password" id="key" autocomplete="off" placeholder="For this request only">
 <label for="prompt">Prompt</label>
 <textarea id="prompt" placeholder="Describe the scene and motion"></textarea>
+<label for="reference">Optional public image URL shared with provider</label>
+<input type="text" id="reference" placeholder="https://… to edit or animate">
+<label class="consent"><input type="checkbox" id="upscale"> Upscale to 4 MP (stills only)</label>
 <div class="caption">Aspect ratio</div>
 <div class="choices"><button id="wide" class="selected">16:9</button><button id="square">1:1</button><button id="tall">9:16</button></div>
 <p id="billing">Pixel Router receives your prompt. Live limits are USD 2 per clip and USD 0.25 per still.</p>

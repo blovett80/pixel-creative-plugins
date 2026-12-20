@@ -1,5 +1,5 @@
 figma.showUI(__html__,{width:340,height:690});
-figma.ui.onmessage=async ({bytes,colors}:{bytes:Uint8Array,colors?:string[]})=>{
+figma.ui.onmessage=async ({bytes,colors,video}:{bytes:Uint8Array,colors?:string[],video?:boolean})=>{
  try{
   if(colors){
    if(!Array.isArray(colors)||colors.length<1||colors.length>5||colors.some(c=>!/^#[0-9a-f]{6}$/.test(c)))throw Error();
@@ -10,6 +10,15 @@ figma.ui.onmessage=async ({bytes,colors}:{bytes:Uint8Array,colors?:string[]})=>{
     chip.fills=[{type:'SOLID',color:{r,g,b}}];return chip;
    });
    figma.currentPage.selection=chips;figma.viewport.scrollAndZoomIntoView(chips);
+   figma.ui.postMessage({inserted:true});return;
+  }
+  if(video){
+   const clip=await figma.createVideoAsync(new Uint8Array(bytes));
+   const layer=figma.createRectangle();
+   layer.name='Pixel Media clip';layer.resize(960,540);
+   layer.x=figma.viewport.center.x-480;layer.y=figma.viewport.center.y-270;
+   layer.fills=[{type:'VIDEO',videoHash:clip.hash,scaleMode:'FIT'}];
+   figma.currentPage.selection=[layer];figma.viewport.scrollAndZoomIntoView([layer]);
    figma.ui.postMessage({inserted:true});return;
   }
   const image=figma.createImage(new Uint8Array(bytes));

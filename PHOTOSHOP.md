@@ -1,5 +1,7 @@
 # PixelDojo and Pixel Router for Photoshop
 
+[Version 1.1 reference image and upscale controls](EDITORS.md#other-editors-and-updates)
+
 The panel generates still images from text. It opens each result in a new document, leaving your current document unchanged. Use Photoshop 24.2 or later. The app is free to install. Live generation is a paid service.
 
 ## Getting started
