@@ -13,11 +13,13 @@ let obj=u.pathname.endsWith('quotes')?{model:'pruna/p-image',type:'image',cost_u
 await route.fulfill({json:{...obj,sandbox:router}});
 });
 await p.goto('chrome-extension://'+id+'/panel.html');p.setDefaultTimeout(4000);
+assert.equal(await p.locator("#profile option").count(),15);await p.selectOption("#profile","8");await p.click("#style");assert((await p.inputValue("#prompt")).includes("Square social"));
 for(const service of ['PixelDojo','Pixel Router']){
 await p.selectOption('#service',service);await p.fill('#prompt','test');await p.fill('#key',service==='PixelDojo'?'fake-key':'pr_test_'+'a'.repeat(48));await p.click('#create');
 try{await p.waitForSelector('section img')}catch(e){console.log(await p.innerText('output'));throw e}
 console.log(service,await p.innerText('output'));
 }
+await p.fill("#label","SKU 42");assert.match(await p.locator("a").getAttribute("download"),/^SKU-42-[a-f0-9]{8}\.jpg$/);
 const dest=await c.newPage();
 await dest.route('http://localhost:8890/',r=>r.fulfill({contentType:'text/html',body:'<input type=file accept="image/*" name="product"><input type=file accept="audio/*">'}));
 await dest.goto('http://localhost:8890/');

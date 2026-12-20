@@ -1,4 +1,6 @@
 # Pixel Media
+[Directus and Strapi plugins](cms/README.md) · [Activepieces automation](https://github.com/blovett80/activepieces-pixeldojo#readme)
+
 [Generate in desktop editors](studio/README.md) · [Chrome side panel](webstudio/README.md)
 
 [WordPress and WooCommerce generation plugin](wordpress/README.md)

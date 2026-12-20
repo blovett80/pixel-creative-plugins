@@ -8,15 +8,19 @@ a{display:block;text-align:center}button:disabled{opacity:.5}img{width:100%;bord
 p,output{overflow-wrap:anywhere;color:#d1cfdd}output{display:block;margin:10px 0}small{color:#b6b6c1}
 </style>
 <h1><b>◆</b> Pixel Media Studio</h1>
+<label>Workflow<select id="profile"></select></label>
+<p id="hint"></p>
 <label>Provider<select id="service"><option>PixelDojo</option><option value="Pixel Router">PixelRouter</option></select></label>
 <label>API key<input id="key" autocomplete="off" type="password"></label>
 <label>Image description<textarea id="prompt" rows="4" maxlength="1800" placeholder="Amber glass bottle on a sunlit stone plinth"></textarea></label>
+<button id="style" hidden>Append visual direction</button>
 <label>Aspect ratio<select id="ratio"><option>1:1</option><option>16:9</option><option>9:16</option></select></label>
 <small>The selected provider receives the prompt and key. Live generation uses credits. PixelRouter limit $0.25 per image.</small>
 <button id="create">Generate image</button>
 <details><summary>Recover an image</summary><label>Job ID<input id="receipt"></label><button id="resume">Resume job</button></details>
 <output id="status" role="status"></output>
-<section hidden><img alt="Generated preview"><a download>Save image</a>
+<section hidden><img alt="Generated preview"><label>File label or SKU (optional)<input id="label" maxlength="60" placeholder="Use original name"></label>
+<a download>Save image</a>
 <p>Open an upload form on the active site, then choose an image field. Some sites upload immediately.</p>
 <button id="scan">Find upload fields</button><div id="targets"></div></section>
-<script src="client.js"></script><script src="studio.js"></script></html>
+<script src="client.js"></script><script src="profiles.js"></script><script src="studio.js"></script></html>

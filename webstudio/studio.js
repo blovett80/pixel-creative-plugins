@@ -1,7 +1,33 @@
 const $ = id => document.getElementById(id);
 const say = text => { $('status').textContent = text; };
 const preview = document.querySelector('section');
-let image, fileName, objectURL;
+let image, fileName, objectURL, originalName='';
+workflows.forEach(([name],i)=>$('profile').add(new Option(name,String(i))));
+function profileChange(){
+  const [,ratio,area,hint,direction]=workflows[Number($('profile').value)];
+  $('ratio').value=ratio;
+  $('hint').textContent=hint;
+  $('style').hidden=!direction;
+  $('style').textContent='Append visual direction';
+  $('scan').textContent=area?'Find upload fields · '+area:'Find upload fields';
+  $('targets').replaceChildren();
+}
+$('profile').onchange=profileChange;
+$('style').onclick=()=>{
+  const direction=workflows[Number($('profile').value)][4];
+  const prompt=$('prompt');
+  if(direction && !prompt.value.includes(direction)){
+    prompt.value=[prompt.value.trim(),direction].filter(Boolean).join('. ').slice(0,prompt.maxLength);
+  }
+};
+function renameFile(){
+  $('targets').replaceChildren();
+  const stem=$('label').value.trim().replace(/[^a-zA-Z0-9_-]+/g,'-').replace(/^-+|-+$/g,'');
+  fileName=stem?stem+'-'+originalName.slice(6,14)+originalName.slice(-1-originalName.split('.').pop().length):originalName;
+  document.querySelector('a').download=fileName;
+}
+$('label').oninput=renameFile;
+profileChange();
 function clearImage() {
   if(objectURL) URL.revokeObjectURL(objectURL);
   preview.hidden = true;
@@ -33,7 +59,7 @@ async function run(resume) {
     if (!/^https:\/\/(pixelrouter\.ai|(?:temp\.|cdn\.)?pixeldojo\.ai)\//.test(result.url)) throw Error('Unsupported output host. Open your provider dashboard.');
     const {bytes,ext}=await getImage(result.url,transport);
     image=new Blob([bytes],{type:ext==='jpg'?'image/jpeg':'image/'+ext});
-    fileName='pixel-'+crypto.randomUUID()+'.'+ext;
+    originalName='pixel-'+crypto.randomUUID()+'.'+ext; renameFile();
     objectURL=URL.createObjectURL(image);
     const link=document.querySelector('a');
     link.href=objectURL; link.download=fileName;

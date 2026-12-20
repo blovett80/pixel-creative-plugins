@@ -1,5 +1,5 @@
 {
- "manifest_version":3,"name":"Pixel Media Studio","version":"0.1.0","minimum_chrome_version":"116",
+ "manifest_version":3,"name":"Pixel Media Studio","version":"0.2.0","minimum_chrome_version":"116",
  "description":"Generate with PixelDojo or PixelRouter and send a previewed image to a chosen file field on your active site.",
  "permissions":["activeTab","scripting","sidePanel"],
  "host_permissions":["https://pixeldojo.ai/*","https://cdn.pixeldojo.ai/*","https://temp.pixeldojo.ai/*","https://pixelrouter.ai/*"],
