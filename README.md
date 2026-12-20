@@ -1,4 +1,6 @@
 # Pixel Media
+[WordPress and WooCommerce generation plugin](wordpress/README.md)
+
 
 [Import a finished image into GIMP 3, Krita, Inkscape, LazPaint, darktable, Scribus or ImageJ](raster/README.md) · [Download independent preview plugins](https://github.com/blovett80/pixel-creative-plugins/releases/tag/raster-v0.1.0)
 
