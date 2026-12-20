@@ -3,7 +3,7 @@ import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {AppI18nProvider} from '@canva/app-i18n-kit';
 import {FormattedMessage as Message,useIntl} from 'react-intl';
-import {AppUiProvider,Button,Text,Rows} from '@canva/app-ui-kit';
+import {AppUiProvider,Button,Text,Rows,FormField,FileInput,MultilineInput,Alert} from '@canva/app-ui-kit';
 import {upload} from '@canva/asset';
 import {addElementAtPoint} from '@canva/design';
 import {palette,resultUrl} from './results';
@@ -29,7 +29,20 @@ async function prepare(file:Blob){
 function App(){
  const intl=useIntl();
  const [input,setInput]=useState(''),[image,setImage]=useState<Awaited<ReturnType<typeof prepare>>>(),[status,set]=useState(''),busy=status==='busy';
- async function load(source:Blob|string){
+ const [previewAlt,setPreviewAlt]=useState('');
+ const mountain=intl.formatMessage({id:"meadow",defaultMessage:"Mountain meadow with wildflowers at sunrise",description:"Sample landscape description"});
+ const lake=intl.formatMessage({id:"lake",defaultMessage:"Sunlit dunes reflected in a lake",description:"Sample landscape description"});
+ const descriptions=[mountain,lake];
+ const actions=[
+  intl.formatMessage({id:"useMountain",defaultMessage:"Use sample: mountain meadow",description:"Select the first sample"}),
+  intl.formatMessage({id:"useLake",defaultMessage:"Use sample: desert lake",description:"Select the second sample"})
+ ];
+ const invalid=intl.formatMessage({id:"invalidLink",defaultMessage:"Enter a Pixel Dojo or Pixel Router image link or a completed image job.",description:"Incorrect result link or job"});
+ const failed=intl.formatMessage({id:"failed",defaultMessage:"Couldn’t load this image. Download it from your provider and choose a smaller PNG or JPEG.",description:"Image file or link error"});
+ async function load(source:Blob|string,description?:string){
+  if(busy)return;
+  const remote=typeof source==='string'&&!samples.includes(source);
+  setPreviewAlt(description||intl.formatMessage({id:"preview",defaultMessage:"Selected image used to create the color palette",description:"Preview of a user-provided image"}));
   set('busy');setImage(undefined);
   try{
    if(typeof source==='string'&&samples.includes(source))source=new Blob([Uint8Array.from(atob(source.split(',')[1]),c=>c.charCodeAt(0))],{type:'image/jpeg'});
@@ -39,7 +52,7 @@ function App(){
     source=await res.blob();
    }
    setImage(await prepare(source));setInput('');set('');
-  }catch{set('loadError')}
+  }catch{set(remote?'linkError':'loadError')}
  }
  async function insert(strip:boolean){
   if(!image)return;
@@ -58,26 +71,39 @@ function App(){
    set('done');
   }catch{set('insertError')}
  }
- return <div style={{padding:'12px',overflowY:'auto',maxHeight:'95vh'}}><Rows spacing="2u">
- <Text><Message id="intro" defaultMessage="Create a color palette from a PixelDojo or PixelRouter image. Try a sample or load your own result." description="Introduction to palette creation"/></Text>
- <div style={{display:'flex',gap:8}}>{samples.map(src=><button style={{padding:0,border:0,width:'50%',cursor:'pointer'}} key={src.slice(-45)} disabled={busy} onClick={()=>load(src)}><img style={{width:'100%',height:82,objectFit:'cover',display:'block'}} src={src} alt="PixelRouter"/></button>)}</div>
- <label><Text><Message id="file" defaultMessage="Choose a PNG, JPEG or WebP up to 16 MB" description="Local image file picker"/></Text>
- <input type="file" disabled={busy} style={{maxWidth:'100%'}} accept="image/jpeg,image/png,image/webp" onChange={e=>{const f=e.target.files?.[0];if(f)void load(f);e.target.value=''}}/></label>
- <label><Text><Message id="link" defaultMessage="Or paste a provider image link or completed job JSON. Never paste API keys." description="Provider result input"/></Text>
- <textarea style={{width:'100%',boxSizing:'border-box',padding:8,borderRadius:6,color:'inherit',background:'transparent'}} disabled={busy} spellCheck={false} value={input} onChange={e=>setInput(e.target.value)}/></label>
- <Button variant="secondary" disabled={busy||!input.trim()} onClick={()=>{try{void load(resultUrl(input))}catch{set('loadError');setImage(undefined)}}}>{intl.formatMessage({id:"load",defaultMessage:"Load result",description:"Fetch image from provider"})}</Button>
- {image&&<><img src={image.url} alt="Pixel Media" style={{width:'100%',maxHeight:210,objectFit:'contain'}}/>
- <div style={{display:'flex',flexWrap:'wrap'}}>{image.colors.map(c=><div key={c} style={{flex:1,minWidth:52,textAlign:'center',fontSize:11}}><div style={{background:c,height:36}}/>{c}</div>)}</div>
+ const linkError=status==='invalid'?invalid:status==='linkError'?failed:undefined;
+ return <div style={{paddingInline:16}}><Rows spacing="3u">
+ <Rows spacing="1u">
+ <Text><Message id="intro" defaultMessage="Create a color palette from a Pixel Dojo or Pixel Router image. Try a sample or load your own result." description="Introduction to palette creation"/></Text>
+ <div style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:8}}>
+ {samples.map((src,i)=><button type="button" style={{padding:0,border:0,borderRadius:8,overflow:'hidden',cursor:busy?'default':'pointer'}} key={i} disabled={busy} onClick={()=>load(src,descriptions[i])}>
+ <img style={{width:'100%',height:82,objectFit:'cover',display:'block'}} src={src} draggable={false} alt={actions[i]}/></button>)}
+ </div>
+ </Rows>
+ <FormField label={intl.formatMessage({id:"file",defaultMessage:"Choose a PNG, JPEG or WEBP up to 16 MB",description:"Local image file picker"})}
+ error={status==='loadError'?failed:undefined}
+ control={({id})=><FileInput id={id} disabled={busy} stretchButton accept={['image/jpeg','image/png','image/webp']} multiple={false}
+ onDropAcceptedFiles={files=>{if(files[0])void load(files[0])}}
+ onDropRejectedFiles={()=>{setImage(undefined);set('loadError')}}/>}/>
+ <Rows spacing="1u">
+ <FormField label={intl.formatMessage({id:"link",defaultMessage:"Or paste an image link or completed job JSON",description:"Provider result input"})}
+ description={intl.formatMessage({id:"noKeys",defaultMessage:"Never paste API keys.",description:"Protect secret credentials"})}
+ error={linkError}
+ control={({id,error})=><MultilineInput id={id} error={error} disabled={busy} minRows={2} value={input} onChange={v=>{setInput(v);set('')}}/>}/>
+ <Button variant="secondary" disabled={busy||!input.trim()} onClick={()=>{try{void load(resultUrl(input))}catch{set('invalid');setImage(undefined)}}}>{intl.formatMessage({id:"load",defaultMessage:"Load result",description:"Fetch image from provider"})}</Button>
+ </Rows>
+ {image&&<img src={image.url} alt={previewAlt} style={{display:'block',width:'100%',maxHeight:210,objectFit:'contain'}}/>}
+ {image&&<div style={{display:'flex',flexWrap:'wrap',rowGap:8}}>{image.colors.map(c=><div key={c} style={{flex:1,minWidth:54,textAlign:'center'}}><div style={{background:c,height:36}}/><Text size="small">{c}</Text></div>)}</div>}
+ {image&&<Rows spacing="1u">
  <Button variant="primary" disabled={busy} onClick={()=>insert(true)}>{intl.formatMessage({id:"palette",defaultMessage:"Add palette to design",description:"Insert a strip of colors"})}</Button>
- <Button variant="secondary" disabled={busy} onClick={()=>insert(false)}>{intl.formatMessage({id:"photo",defaultMessage:"Add image to design",description:"Insert the source image"})}</Button></>}
- <div role="status"><Text>
- {status==='busy'&&<Message id="wait" defaultMessage="Processing…" description="Busy indicator"/>}
- {status==='loadError'&&<Message id="failed" defaultMessage="Couldn’t load this image. Download it from your provider and choose a smaller PNG or JPEG." description="Image file or link error"/>}
- {status==='insertError'&&<Message id="retry" defaultMessage="Couldn’t insert. Try a fixed-size design and check your connection." description="Upload or insertion failed"/>}
- {status==='done'&&<Message id="done" defaultMessage="Added to your design." description="Insertion succeeded"/>}
- </Text></div>
+ <Button variant="secondary" disabled={busy} onClick={()=>insert(false)}>{intl.formatMessage({id:"photo",defaultMessage:"Add image to design",description:"Insert the source image"})}</Button>
+ </Rows>}
+ {status==='busy'&&<div role="status"><Text><Message id="wait" defaultMessage="Processing…" description="Busy indicator"/></Text></div>}
+ {(status==='loadError'||linkError)&&<Alert tone="critical">{linkError||failed}</Alert>}
+ {status==='insertError'&&<Alert tone="critical">{intl.formatMessage({id:"retry",defaultMessage:"Couldn’t insert. Try a fixed-size design and check your connection.",description:"Upload or insertion failed"})}</Alert>}
+ {status==='done'&&<Alert tone="positive">{intl.formatMessage({id:"done",defaultMessage:"Added to your design.",description:"Insertion succeeded"})}</Alert>}
  </Rows></div>;
 }
 prepareDesignEditor({render:async()=>{
- createRoot(document.body.appendChild(document.createElement('div'))).render(<AppI18nProvider><AppUiProvider><App/></AppUiProvider></AppI18nProvider>);
+ createRoot(document.getElementById('root') ?? document.body.appendChild(document.createElement('div'))).render(<AppI18nProvider><AppUiProvider><App/></AppUiProvider></AppI18nProvider>);
 }});

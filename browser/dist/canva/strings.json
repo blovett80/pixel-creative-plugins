@@ -8,20 +8,36 @@
     "description": "Image file or link error"
   },
   "file": {
-    "defaultMessage": "Choose a PNG, JPEG or WebP up to 16 MB",
+    "defaultMessage": "Choose a PNG, JPEG or WEBP up to 16 MB",
     "description": "Local image file picker"
   },
   "intro": {
-    "defaultMessage": "Create a color palette from a PixelDojo or PixelRouter image. Try a sample or load your own result.",
+    "defaultMessage": "Create a color palette from a Pixel Dojo or Pixel Router image. Try a sample or load your own result.",
     "description": "Introduction to palette creation"
   },
+  "invalidLink": {
+    "defaultMessage": "Enter a Pixel Dojo or Pixel Router image link or a completed image job.",
+    "description": "Incorrect result link or job"
+  },
+  "lake": {
+    "defaultMessage": "Sunlit dunes reflected in a lake",
+    "description": "Sample landscape description"
+  },
   "link": {
-    "defaultMessage": "Or paste a provider image link or completed job JSON. Never paste API keys.",
+    "defaultMessage": "Or paste an image link or completed job JSON",
     "description": "Provider result input"
   },
   "load": {
     "defaultMessage": "Load result",
     "description": "Fetch image from provider"
+  },
+  "meadow": {
+    "defaultMessage": "Mountain meadow with wildflowers at sunrise",
+    "description": "Sample landscape description"
+  },
+  "noKeys": {
+    "defaultMessage": "Never paste API keys.",
+    "description": "Protect secret credentials"
   },
   "palette": {
     "defaultMessage": "Add palette to design",
@@ -31,9 +47,21 @@
     "defaultMessage": "Add image to design",
     "description": "Insert the source image"
   },
+  "preview": {
+    "defaultMessage": "Selected image used to create the color palette",
+    "description": "Preview of a user-provided image"
+  },
   "retry": {
     "defaultMessage": "Couldn’t insert. Try a fixed-size design and check your connection.",
     "description": "Upload or insertion failed"
+  },
+  "useLake": {
+    "defaultMessage": "Use sample: desert lake",
+    "description": "Select the second sample"
+  },
+  "useMountain": {
+    "defaultMessage": "Use sample: mountain meadow",
+    "description": "Select the first sample"
   },
   "wait": {
     "defaultMessage": "Processing…",
