@@ -87,7 +87,7 @@ function App(){
   }catch{set('insertError')}
  }
  const linkError=status==='invalid'?invalid:status==='linkError'?failed:undefined;
- return <div ref={wrapper}><Rows spacing="3u">
+ return <div ref={wrapper} style={{paddingBottom:16}}><Rows spacing="3u">
  <Rows spacing="1u">
  <Text><Message id="intro" defaultMessage="Create a color palette from a Pixel Dojo or Pixel Router image. Try a sample or load your own result." description="Introduction to palette creation"/></Text>
  <div style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:8}}>
@@ -108,7 +108,7 @@ function App(){
  <Button variant="secondary" disabled={busy||!input.trim()} onClick={()=>{try{void load(resultUrl(input))}catch{set('invalid');setImage(undefined)}}}>{intl.formatMessage({id:"load",defaultMessage:"Load result",description:"Fetch image from provider"})}</Button>
  </Rows>
  {image&&<img src={image.url} alt={previewAlt} style={{display:'block',width:'100%',maxHeight:210,objectFit:'contain'}}/>}
- {image&&<ul role="list" style={{display:'flex',flexWrap:'wrap',rowGap:8,listStyle:'none',margin:0,padding:0}}>{image.colors.map(c=><li key={c} style={{flex:1,minWidth:54,textAlign:'center'}}><div style={{background:c,height:36}}/><Text size="small">{c}</Text></li>)}</ul>}
+ {image&&<ul role="list" style={{display:'flex',flexWrap:'wrap',gap:8,listStyle:'none',margin:0,padding:0}}>{image.colors.map(c=><li key={c} style={{flex:1,minWidth:54,textAlign:'center'}}><div style={{background:c,height:36}}/><Text size="small">{c}</Text></li>)}</ul>}
  {image&&<Rows spacing="1u">
  <Button variant="primary" disabled={busy} onClick={()=>insert(true)}>{intl.formatMessage({id:"palette",defaultMessage:"Add palette to design",description:"Insert a strip of colors"})}</Button>
  <Button variant="secondary" disabled={busy} onClick={()=>insert(false)}>{intl.formatMessage({id:"photo",defaultMessage:"Add image to design",description:"Insert the source image"})}</Button>
