@@ -1,6 +1,6 @@
 # Desktop generation previews
 
-[Download ZIP](https://github.com/blovett80/pixel-creative-plugins/releases/download/studio-v0.1.0/pixel-desktop.zip) · [Browser panel](../webstudio/README.md) · [WordPress and WooCommerce](../wordpress/README.md)
+[Download ZIP](https://github.com/blovett80/pixel-creative-plugins/releases/download/studio-v0.1.1/pixel-desktop.zip) · [Browser panel](../webstudio/README.md) · [WordPress and WooCommerce](../wordpress/README.md)
 
 These are experimental host commands. Each launches a separate local Python dialog and waits while you create or recover an image. Save your work first. Some editors will be unresponsive until the dialog closes. Use only trusted projects and a trusted Python executable on your application PATH.
 
@@ -14,7 +14,7 @@ These are experimental host commands. Each launches a separate local Python dial
 |---|---|
 | Godot 4 | Merge godot/addons into the project, enable Pixel Media under Project Settings → Plugins. Project → Tools → Generate Pixel Media Image copies to res://. |
 | Unity | Put PixelMedia.cs in Assets/Editor. Tools → Pixel Media → Generate Image copies PNG/JPEG to Assets. |
-| Tiled | Put pixel-tiled.js in the user extensions folder, reload scripts, open a tile map and use the Map menu to link an image layer. |
+| Tiled 1.11+ | Put pixel-tiled.js in the user extensions folder, reload scripts, open a tile map and use the Map menu to link an image layer. |
 | FreeCAD | Run FreeCAD.FCMacro in an open document with Image::ImagePlane support. Creates a 100 mm wide reference plane. |
 | SketchUp desktop | Put PixelMedia.rb in the user Plugins folder if unsigned local plugins are allowed. Restart and use Extensions → Generate Pixel Media Image. Places at the origin in the active context. |
 | Krita 5 | Copy the contents of krita into pykrita under the resources folder. Enable Pixel Media Generator in Python Plugin Manager, restart and use Tools → Scripts to open a document. |
@@ -30,3 +30,7 @@ These are experimental host commands. Each launches a separate local Python dial
 ## Verification
 
 Build with `python3 build.py pixel-desktop.zip`. Preview commands are independent of host vendors. The host APIs, installation paths and packaging vary across versions. Test with a sandbox key first. No store approval or live generation tests are implied.
+
+## Tiled
+
+Use the **v0.1.1** desktop ZIP or later. Open Edit → Preferences → Plugins → Open to locate the extensions folder. Copy pixel-tiled.js into it and follow step 1 for the dialog. Restart Tiled. In an open map choose Map → Generate Pixel Media Image. The action links a new image layer without sending map data to a provider. Move or copy the linked file into your project and adjust the layer source before sharing your map. This command was tested in Tiled 1.12.2 using a local image in place of the generation dialog.
