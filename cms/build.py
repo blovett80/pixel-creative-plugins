@@ -13,7 +13,7 @@ target = Path(argv[1])
 with ZipFile(target/'pixel-cms.zip','w',compression=ZIP_DEFLATED) as out:
     out.write(root/'README.md','README.md')
     out.writestr('strapi/pixel-media/package.json',json.dumps({
-        'name':'strapi-plugin-pixel-media','version':'0.1.0','license':'MIT',
+        'name':'strapi-plugin-pixel-media','version':'0.1.1','license':'MIT',
         'strapi':{'kind':'plugin','name':'pixel-media','displayName':'Pixel Media'}
     },indent=2))
     out.writestr('strapi/pixel-media/LICENSE', license_text)
@@ -25,7 +25,7 @@ with ZipFile(target/'pixel-cms.zip','w',compression=ZIP_DEFLATED) as out:
         name='directus-extension-pixel-media-'+kind
         folder='directus/'+name+'/'
         out.writestr(folder+'package.json',json.dumps({
-            'name':name,'version':'0.1.0','license':'MIT','type':'module',
+            'name':name,'version':'0.1.1','license':'MIT','type':'module',
             'directus:extension':{'type':kind,'path':'index.js','source':'index.js','host':'^11.0.0'}
         },indent=2))
         out.writestr(folder+'LICENSE',license_text)

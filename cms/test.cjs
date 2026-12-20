@@ -43,3 +43,27 @@ test('Both services submit once, resume by ID and restrict downloads',async t=>{
   }
   assert.equal(calls.filter(([url])=>url.endsWith('/run')||url.endsWith('/generations')).length,2);
 });
+test('Live supplier downloads stay scoped to Router and approved paths', async t=>{
+  const input={key:'pr_live_'+'a'.repeat(64),service:'Pixel Router',mode:'resume',receipt:'abc'};
+  let output;
+  const downloads=[];
+  t.mock.method(global,'fetch',async(url,opts)=>{
+    if(url.startsWith('https://pixelrouter.ai/v1/')) return Response.json({
+      id:'abc',sandbox:false,type:'image',status:'completed',output
+    });
+    downloads.push([url,opts]);
+    return new Response(new Uint8Array([255,216,255,0]));
+  });
+  for(output of ['https://im.runware.ai/image/photo.jpg?sig=test',
+      'https://api.pruna.ai/v1/predictions/delivery/id/photo.jpg',
+      'https://cdn.wavespeed.ai/photo.jpg','https://d2h7xmz5gqybh9.cloudfront.net/output/photo.jpg']){
+    assert.equal((await api(input)).ext,'jpg');
+    const [url, {signal, ...options}]=downloads.at(-1);
+    assert.equal(url,output);
+    assert.deepEqual(options,{method:'GET',credentials:'omit',redirect:'error'});
+  }
+  for(output of ['https://im.runware.ai/image/%2e%2e/private','https://im.runware.ai.evil.test/image/foo',
+    'https://api.pruna.ai/v1/account','https://pixeldojo.ai/sample.jpg','https://other.cloudfront.net/output/file'])
+    assert((await api(input)).error);
+  assert.equal(downloads.length,4);
+});

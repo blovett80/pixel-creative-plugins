@@ -16,7 +16,14 @@ async function handle(input) {
     const job = await generateImage({service,key,ratio,prompt,receipt:id,approved:approved===true},{
       uuid:randomUUID, fetch:transport, remember:value=>{id=value;}, wait:async()=>{throw WAIT;}
     });
-    if(!/^https:\/\/(pixelrouter\.ai|(?:temp\.|cdn\.)?pixeldojo\.ai)\//.test(job.url)) throw Error();
+    const result=new URL(job.url);
+    const paths=service==='PixelDojo'
+      ? {'pixeldojo.ai':'/', 'temp.pixeldojo.ai':'/', 'cdn.pixeldojo.ai':'/'}
+      : job.sandbox ? {'pixelrouter.ai':'/media/'}
+      : {'pixelrouter.ai':'/', 'im.runware.ai':'/image/', 'api.pruna.ai':'/v1/predictions/delivery/',
+         'cdn.wavespeed.ai':'/', 'd2h7xmz5gqybh9.cloudfront.net':'/output/'};
+    if (!Object.hasOwn(paths,result.hostname) || !result.pathname.startsWith(paths[result.hostname]) ||
+        result.pathname===paths[result.hostname] || /[\s\\#]/.test(job.url)) throw Error();
     const {bytes,ext}=await getImage(job.url,async(url,opts)=>{
       const res=await transport(url,opts);
       if(res.status!==200 || !res.body) throw Error();
