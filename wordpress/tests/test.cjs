@@ -9,9 +9,9 @@ for(const page of ['upload.php?page=pixel-media','post-new.php?post_type=product
 await p.goto(base+page,{waitUntil:'domcontentloaded'});console.log(p.url(),await p.title());
 if(!await p.locator('#pixel-media').count()){console.log((await p.locator('body').innerText()).slice(0,500));throw Error('Missing generation controls')}
 p.on('dialog',d=>d.accept());
-for(const provider of ['PixelDojo','PixelRouter']){
+for(const [provider,live] of [['PixelDojo',false],['PixelRouter',false],['PixelRouter',true]]){
 let q=s=>p.locator('#pixel-media [data-'+s+']');
-await q('provider').selectOption(provider);await q('key').fill(provider==='PixelDojo'?'wp-test':'pr_test_'+'a'.repeat(48));
+await q('provider').selectOption(provider);await q('key').fill(provider==='PixelDojo'?'wp-test':live?'pr_live_'+'a'.repeat(64):'pr_test_'+'a'.repeat(48));
 if(provider==='PixelRouter'){await q('prompt').fill('over');await q('run').click();await p.waitForFunction(()=>document.querySelector('#pixel-media [data-status]').innerText.includes('quote'));}
 await q('prompt').fill('cup');await q('run').click();
 try{await q('preview').waitFor({state:'visible'});console.log(provider,await q('status').innerText(),await q('preview').getAttribute('src'));

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Pixel Media for PixelDojo and PixelRouter
  * Description: Generate images in Media and in the WooCommerce product editor with your own provider key.
- * Version: 0.2.1
+ * Version: 0.2.2
  * Author: PixelDojo
  * Requires at least: 6.2
  * Requires PHP: 7.4
@@ -25,7 +25,7 @@ add_action( 'add_meta_boxes_product', function ( $post ) {
 } );
 
 function panel( $product = null ) {
-    wp_enqueue_script( 'pixel-media', plugins_url( 'panel.js', __FILE__ ), array(), '0.2.1', true );
+    wp_enqueue_script( 'pixel-media', plugins_url( 'panel.js', __FILE__ ), array(), '0.2.2', true );
     ?>
     <div id="pixel-media" data-token="<?php echo esc_attr( wp_create_nonce( 'pixel-media' ) ); ?>" style="max-width:540px">
         <p><label>Provider<br><select class="widefat" data-provider><option>PixelDojo</option><option>PixelRouter</option></select></label></p>
@@ -77,12 +77,19 @@ function api( $router, $key, $path, $body = null, $token = '' ) {
     return $row;
 }
 
-function import_image( $url, $sandbox ) {
+function import_image( $url, $sandbox, $router ) {
     if ( $sandbox && strpos( $url, '/media/' ) === 0 ) {
         $url = 'https://pixelrouter.ai' . $url;
     }
-    if ( ! preg_match( '~^https://(?:(?:cdn\.|temp\.)?pixeldojo\.ai|pixelrouter\.ai)/[^\s\\\\]+$~D', $url ) ||
-        ( $sandbox && strpos( $url, 'https://pixelrouter.ai/media/' ) !== 0 ) ) {
+    // Live Router responses can point directly at the supplier's temporary image.
+    $hosts = $router
+        ? '(?:pixelrouter\.ai/|im\.runware\.ai/image/|api\.pruna\.ai/v1/predictions/delivery/|cdn\.wavespeed\.ai/|d2h7xmz5gqybh9\.cloudfront\.net/output/)'
+        : '(?:cdn\.|temp\.)?pixeldojo\.ai/';
+    if ( $sandbox ) {
+        $hosts = 'pixelrouter\.ai/media/';
+    }
+    if ( ! preg_match( '~^https://' . $hosts . '[^\s\\\\#]+$~D', $url )
+        || preg_match( '~(?:^|/)(?:\.|%2e){1,2}(?:/|$)~i', wp_parse_url( $url, PHP_URL_PATH ) ) ) {
         fail( 'Unsupported result host. Check your provider dashboard.' );
     }
     require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -185,5 +192,5 @@ add_action( 'wp_ajax_pixel_media', function () {
     if ( ! is_string( $url ) ) {
         fail( 'Missing image output.' );
     }
-    wp_send_json_success( import_image( $url, $sandbox ) );
+    wp_send_json_success( import_image( $url, $sandbox, $router ) );
 } );

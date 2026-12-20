@@ -1,5 +1,5 @@
 # WordPress and WooCommerce
-[Download the plugin ZIP](https://github.com/blovett80/pixel-creative-plugins/releases/download/commerce-v0.2.1/pixel-media.zip)
+[Download the plugin ZIP](https://github.com/blovett80/pixel-creative-plugins/releases/download/commerce-v0.2.2/pixel-media.zip)
 
 Install once in **Plugins → Add Plugin → Upload Plugin**, then activate. Use HTTPS and PHP 7.4 or newer. Users need upload permission and their own provider key. No WooCommerce dependency for standalone WordPress.
 
