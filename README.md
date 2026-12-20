@@ -2,7 +2,7 @@
 
 [After Effects, DaVinci Resolve, Final Cut Pro, OBS Studio and Adobe Express](EDITORS.md) · [Editor downloads](https://github.com/blovett80/pixel-creative-plugins/releases/tag/editors-v1.1.0)
 
-Generate still images with PixelDojo or Pixel Router inside your design tool. Bring your own provider account. These are independent community integrations.
+Generate, edit or upscale images with PixelDojo or Pixel Router. Supported video tools also create clips from text or animate a still. Use your own provider account for generation or try the bundled samples. These are independent community integrations.
 
 ## Blender
 
@@ -28,7 +28,7 @@ Both use provider keys and require separate authorization for paid generation. T
 3. Click Generate to submit once. The result becomes an image layer on the original page. Select a top-level layer before generating to place the new layer alongside it.
 4. **Resume Last Image** checks a saved receipt without starting a new job. Enter the same key. Check your account before retrying after a lost network response.
 
-The plugin sends the prompt and settings directly to the chosen service. It never uploads the document. Only the last service name and job ID are saved in Sketch settings. Keys are entered in a password field each run. The download uses a separate request without the API key. See [PixelDojo privacy](https://pixeldojo.ai/privacy) and [Pixel Router privacy](https://pixelrouter.ai/privacy).
+The plugin sends the prompt, optional public reference image URL and settings directly to the chosen service. It never uploads the document. Only the last service name and job ID are saved in Sketch settings. Keys are entered in a password field each run. The download uses a separate request without the API key. See [PixelDojo privacy](https://pixeldojo.ai/privacy) and [Pixel Router privacy](https://pixelrouter.ai/privacy).
 
 ## Development
 
@@ -40,10 +40,10 @@ Run `node build.mjs` to refresh the bundled client and `node --test tests/*.test
 
 Import an image from either service and extract up to five colors without a local helper or API key. Canva inserts a palette strip. Figma and FigJam create editable swatches. These are development builds for existing results.
 
-## Earlier development previews for Photoshop, Figma, FigJam and Canva
+## Generation previews for Figma, FigJam and Canva
 
 [Development downloads](https://github.com/blovett80/pixel-creative-plugins/releases/tag/editors-v1.1.0) · [Setup, permissions and limitations](DEVELOPMENT.md)
 
-Photoshop uses a UXP panel. Figma, FigJam and Canva use a local Node.js helper that keeps provider credentials outside the editor. These are unsigned development builds for still images. They require host validation and are not available in the respective marketplaces.
+Figma, FigJam and Canva use a local Node.js helper that keeps provider credentials outside the editor. Video insertion depends on host capabilities and account permissions. These independent developer builds need host validation. The Canva marketplace submission covers the separate image importer.
 
-From the repository root run `node build.mjs` then `node --test tests/*.test.cjs`. In browser run `npm ci`, `npm test`, `npm run build` and `node --test helper.test.mjs`. The helper test temporarily binds loopback port 4819.
+From the repository root run `node build.mjs` then `node --test tests/*.test.cjs`. In browser run `npm ci`, `npm test`, `npm run build` and `node --test *.test.mjs`. The helper test temporarily binds loopback port 4819.

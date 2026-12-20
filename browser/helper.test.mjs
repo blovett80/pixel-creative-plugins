@@ -52,3 +52,42 @@ test('Figma imports separate editable swatches and rejects invalid colors',async
  await figma.ui.onmessage({colors:['#zzzzzz']});
  assert.equal(shapes.length,2);assert.equal(messages.at(-1).inserted,false);
 });
+test('Figma video import uses a video paint and reports unavailable video support',async()=>{
+ const messages=[],shapes=[];
+ const figma={showUI(){},ui:{postMessage:m=>messages.push(m)},currentPage:{},viewport:{center:{x:100,y:100},scrollAndZoomIntoView(){}},
+   createRectangle(){const layer={resize(){}};shapes.push(layer);return layer}};
+ vm.runInNewContext(readFileSync('dist/figma/code.js','utf8'),{figma,__html__:''});
+ const bytes=new Uint8Array(readFileSync('../premiere/example.mp4'));
+ await figma.ui.onmessage({video:true,bytes});
+ assert.equal(messages.at(-1).inserted,false);
+ assert.equal(shapes.length,0);
+ figma.createVideoAsync=async b=>{assert.equal(b.length,bytes.length);return {hash:'clip'}};
+ await figma.ui.onmessage({video:true,bytes});
+ assert.equal(messages.at(-1).inserted,true);
+ assert.equal(shapes[0].fills[0].videoHash,'clip');
+ assert.equal(shapes[0].fills[0].type,'VIDEO');
+ assert.equal(figma.currentPage.selection[0],shapes[0]);
+});
+test('Canva animation sends the reference, generates a thumbnail and waits for upload',async()=>{
+ const actions=[],fields={};
+ const url='https://pixelrouter.ai/media/clip.mp4';
+ const video={videoWidth:1280,videoHeight:720,set src(value){this.onloadeddata()}};
+ const canvas={getContext:()=>({drawImage(){actions.push('draw')}}),toDataURL:()=> 'data:image/jpeg;base64,abc'};
+ const document={body:{},head:{appendChild(){}},createElement:tag=>tag==='video'?video:tag==='canvas'?canvas:{},getElementById:id=>fields[id]??={value:'test'}};
+ const content={upload:async data=>{actions.push([data.type,data.aiDisclosure,data.url,data.thumbnailImageUrl]);return {ref:'clip',whenUploaded:async()=>actions.push('ready')}}};
+ const designInteraction={addElementAtPoint:async d=>actions.push([d.type,d.ref])};
+ const canva_sdk={asset:{v2:{content}},design:{v2:{designInteraction,autofill:{},templates:{},export:{},dragAndDrop:{}}}};
+ const fetch=async(_,options)=>{
+   const body=JSON.parse(options.body);actions.push([body.kind,body.reference,body.approved]);
+   return {ok:true,json:async()=>({id:'job',url,mime:'video/mp4',base64:readFileSync('../premiere/example.mp4').toString('base64')})}
+ };
+ vm.runInNewContext(readFileSync('dist/canva/dev.js','utf8'),{window:{},document,canva_sdk,fetch,atob,URL,Blob});
+ const reference='https://images.example/test.jpg';
+ document.getElementById('mode').value='animate';
+ document.getElementById('reference').value=reference;
+ document.getElementById('approved').checked=true;
+ await fields.generate.onclick();
+ assert.deepEqual(actions,[['video',reference,true],'draw',['video','app_generated',url,'data:image/jpeg;base64,abc'],'ready',['video','clip']]);
+ assert.equal(canvas.height,180);
+ assert.equal(fields.approved.checked,false);
+});

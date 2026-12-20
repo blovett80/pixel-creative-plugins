@@ -4,7 +4,7 @@
 
 ## Adobe Express
 
-The free importer requires no API key. The ZIP is an Adobe Express developer package. In the Express add-on development dashboard use your own private development project to test the ZIP. If the marketplace listing is available, open it from Add-ons inside a design.
+Adobe confirmed the free importer was submitted for review. It requires no API key. The ZIP is an Adobe Express developer package. In the Express add-on development dashboard use your own private development project to test the ZIP. If the marketplace listing is available, open it from Add-ons inside a design.
 
 1. Choose a built-in landscape or a local PNG, JPEG, WebP or MP4 up to 64 MB. For a supported PixelDojo or PixelRouter image, you can also paste the HTTPS result URL or completed job JSON. Never paste credentials.
 2. Check the preview and choose **Add to design**. For an image you can also choose **Add palette** to insert a color strip. The panel shows the hex values.

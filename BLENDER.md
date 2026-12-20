@@ -21,7 +21,7 @@ For an edit or image-to-video job, provide a public HTTPS image URL with a live 
 
 ## Verification and licensing
 
-Blender 5.3.1 validated the package. Background tests registered the packaged code, imported real image and movie files, checked offline behavior and simulated provider calls. The graphical installation flow, other Blender versions and paid generation remain unverified. This independent release is distributed under GPL-3.0-or-later with an MIT-licensed client. See the bundled license files.
+Blender 5.3.1 validated the package. A separate Blender profile synchronized the public index and installed version 1.1.0. Background tests registered the packaged code, imported real image and movie files, checked offline behavior and simulated provider calls. The graphical installation flow, other Blender versions and paid generation remain unverified. This independent release is distributed under GPL-3.0-or-later with an MIT-licensed client. See the bundled license files.
 
 Run the checks from the repository root with Blender on PATH and the ZIP path as the last argument.
 
