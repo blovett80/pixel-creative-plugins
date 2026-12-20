@@ -1,5 +1,5 @@
 # WordPress and WooCommerce
-[Download the plugin ZIP](https://github.com/blovett80/pixel-creative-plugins/releases/download/commerce-v0.1.0/pixel-media.zip)
+[Download the plugin ZIP](https://github.com/blovett80/pixel-creative-plugins/releases/download/commerce-v0.2.0/pixel-media.zip)
 
 Install once in **Plugins → Add Plugin → Upload Plugin**, then activate. Use HTTPS and PHP 7.4 or newer. Users need upload permission and their own provider key. No WooCommerce dependency for standalone WordPress.
 
@@ -7,7 +7,7 @@ Install once in **Plugins → Add Plugin → Upload Plugin**, then activate. Use
 Open **Media → Generate image**. Pick PixelDojo or PixelRouter, paste your matching API key, enter a prompt and choose the aspect ratio. Generate one image and review the Media Library preview. Use Edit to set alt text. Insert through the usual media picker.
 
 ## WooCommerce
-Open a product in the classic product editor and expand **Generate product image**. Use the same controls, then select **Set product image**. Check the preview before saving the product. For a gallery, use **Add product gallery images** to select the new attachment. Existing files are retained. For other product editors, generate under Media first.
+Open a product in the classic product editor and expand **Generate product image**. Use the same controls, then select **Set product image**. Check the preview before saving the product. Use **Add to product gallery** to append the generated image without replacing earlier entries. Existing files are retained. For other product editors, generate under Media first.
 
 ## Privacy and costs
 Your trusted WordPress server handles the key, prompt, aspect ratio and job ID and sends them to the selected service when you generate or resume. This plugin does not persist the key. Keep debug and request-body logging off. Images in uploads may be public even before publishing the product. Use only content you can share.

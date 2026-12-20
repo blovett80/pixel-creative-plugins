@@ -60,6 +60,44 @@
   }
   el('run').onclick = () => run(false);
   el('resume').onclick = () => run(true);
+  if (el('gallery')) el('gallery').onclick = () => {
+    const list = document.querySelector('#product_images_container ul.product_images');
+    const ids = document.getElementById('product_image_gallery');
+    const media = document.getElementById('product_media_gallery');
+    const fallback = 'Choose the saved image in the Product gallery picker.';
+    if (!list || !ids || !Number.isSafeInteger(attachment)) return say(fallback);
+    const current = ids.value.split(',').filter(Boolean);
+    if (current.includes(String(attachment))) return say('Already in the gallery.');
+    let items;
+    if (media) {
+      try {
+        items = JSON.parse(media.value || '[]');
+        if (!Array.isArray(items) || items.filter(x => x.media_type === 'image').map(x => x.id).join(',') !== current.join(',')) return say(fallback);
+        items.push({media_type:'image', source_type:'attachment', id:attachment});
+      } catch { return say(fallback); }
+    }
+    const li = document.createElement('li');
+    li.className = 'image';
+    li.setAttribute('data-attachment_id', String(attachment));
+    li.setAttribute('data-media_type', 'image');
+    li.setAttribute('data-source_type', 'attachment');
+    const actions = document.createElement('ul');
+    actions.className = 'actions';
+    const remove = document.createElement('a');
+    remove.href = '#';
+    remove.className = 'delete';
+    remove.textContent = 'Remove image';
+    actions.appendChild(document.createElement('li')).appendChild(remove);
+    const img = new Image();
+    img.src = el('preview').src;
+    img.alt = 'Generated gallery image';
+    li.append(img, actions);
+    list.append(li);
+    ids.value = [...current,attachment].join(',');
+    if (media) media.value = JSON.stringify(items);
+    ids.dispatchEvent(new Event('change',{bubbles:true}));
+    say('Added to the gallery. Review and save the product.');
+  };
   if (el('use')) el('use').onclick = () => {
     const featured = window.wp?.media?.featuredImage;
     if (!featured || !document.querySelector('#postimagediv')) return say('Choose the saved image in Product image.');

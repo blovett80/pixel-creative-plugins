@@ -2,7 +2,9 @@
 /**
  * Plugin Name: Pixel Media for PixelDojo and PixelRouter
  * Description: Generate images in Media and in the WooCommerce product editor with your own provider key.
- * Version: 0.1.0
+ * Version: 0.2.0
+ * Author: PixelDojo
+ * Requires at least: 6.2
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -23,7 +25,7 @@ add_action( 'add_meta_boxes_product', function ( $post ) {
 } );
 
 function panel( $product = null ) {
-    wp_enqueue_script( 'pixel-media', plugins_url( 'panel.js', __FILE__ ), array(), '0.1.0', true );
+    wp_enqueue_script( 'pixel-media', plugins_url( 'panel.js', __FILE__ ), array(), '0.2.0', true );
     ?>
     <div id="pixel-media" data-token="<?php echo esc_attr( wp_create_nonce( 'pixel-media' ) ); ?>" style="max-width:540px">
         <p><label>Provider<br><select class="widefat" data-provider><option>PixelDojo</option><option>PixelRouter</option></select></label></p>
@@ -42,7 +44,7 @@ function panel( $product = null ) {
             <a data-link target="_blank" rel="noopener">Edit in Media Library</a>
             <?php if ( $product ) : ?>
                 <p><button type="button" class="button" data-use>Set product image</button></p>
-                <p>For a gallery, choose the saved image in Product gallery.</p>
+                <p><button type="button" class="button" data-gallery>Add to product gallery</button></p>
             <?php endif; ?>
         </div>
     </div>
