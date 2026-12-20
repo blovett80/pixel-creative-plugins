@@ -24,11 +24,11 @@ The equivalent direct link is [a public JPEG](https://pixelrouter.ai/media/chara
 
 ## LazPaint
 
-[Download for LazPaint](https://github.com/blovett80/pixel-creative-plugins/releases/download/raster-v0.1.0/lazpaint-pixel-import.zip). With Python scripting enabled, place layer_import_pixel.py in the scripts directory alongside the bundled scripts and restart. Run the layer import script on an open image, then paste the image URL. Wait for the download to finish. The temporary file is removed after import.
+[Download for LazPaint](https://github.com/blovett80/pixel-creative-plugins/releases/download/lazpaint-v0.1.1/lazpaint-pixel-import.zip). With Python scripting enabled, place layer_import_pixel.py in the scripts directory alongside the bundled scripts and restart. Run the layer import script on an open image. Keep script checks enabled. LazPaint may ask for permission to use the Python HTTP and URL modules. If you trust the script, confirm and paste the image URL. LazPaint removes the temporary file after import.
 
 ## Verification
 
-Run `python -m unittest test_pixel_result` in this folder. For the SVG test install inkex and run `python -m unittest test_svg`. Rebuild the ZIPs with `python build.py /path/to/output`. The download code was checked with public images. The SVG path was tested using inkex, and LazPaint scripting was tested with simulated editor replies. Full desktop UI verification remains pending.
+Run `python -m unittest test_pixel_result` in this folder. For the SVG test install inkex and run `python -m unittest test_svg`. Rebuild the ZIPs with `python build.py /path/to/output`. The download code was checked with public images. The SVG path was tested using inkex, and LazPaint was tested on macOS using the desktop app with script checks enabled.
 
 [Help and contact](https://pixeldojo.ai/integrations/support)
 
