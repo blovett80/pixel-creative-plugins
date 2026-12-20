@@ -1,0 +1,31 @@
+import FreeCAD as App
+from PySide import QtGui
+
+
+def place():
+    doc = App.ActiveDocument
+    if not doc:
+        raise ValueError("Open a document first.")
+    path = generate()
+    if not path:
+        return
+    image = QtGui.QImage(str(path))
+    if image.isNull():
+        raise ValueError("Unsupported image. Check ~/PixelStudio.")
+    doc.openTransaction("Place Pixel Media reference")
+    try:
+        plane = doc.addObject("Image::ImagePlane", "PixelReference")
+        plane.ImageFile = str(path)
+        plane.XSize = 100
+        plane.YSize = 100 * image.height() / image.width()
+        doc.recompute()
+        doc.commitTransaction()
+    except Exception:
+        doc.abortTransaction()
+        raise
+
+
+try:
+    place()
+except Exception as error:
+    QtGui.QMessageBox.warning(None, "Pixel Media", str(error))

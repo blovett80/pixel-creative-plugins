@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>Generate Pixel Media Image</name>
+  <id>ai.pixeldojo.generateimage</id>
+  <label>Apply to open Pixel Media Studio. Confirm your provider and prompt there to generate and embed one image.</label>
+  <effect needs-live-preview="false"><object-type>all</object-type><effects-menu><submenu name="Images"/></effects-menu></effect>
+  <script><command location="inx" interpreter="python">pixel_generate.py</command></script>
+</inkscape-extension>
