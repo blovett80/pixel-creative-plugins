@@ -27,6 +27,21 @@ async function prepare(file:Blob){
  return {url,colors};
 }
 function App(){
+ // Canva can supply part or all of the gutter, depending on the host.
+ const wrapper=React.useRef<HTMLDivElement>(null);
+ React.useLayoutEffect(()=>{
+  const el=wrapper.current,root=document.getElementById('root');
+  if(!el||!root)return;
+  const update=()=>{
+   const style=getComputedStyle(root);
+   el.style.paddingLeft=Math.max(0,16-parseFloat(style.paddingLeft))+'px';
+   el.style.paddingRight=Math.max(0,16-parseFloat(style.paddingRight))+'px';
+  };
+  update();
+  const observer=new ResizeObserver(update);
+  observer.observe(root);
+  return ()=>observer.disconnect();
+ },[]);
  const intl=useIntl();
  const [input,setInput]=useState(''),[image,setImage]=useState<Awaited<ReturnType<typeof prepare>>>(),[status,set]=useState(''),busy=status==='busy';
  const [previewAlt,setPreviewAlt]=useState('');
@@ -72,7 +87,7 @@ function App(){
   }catch{set('insertError')}
  }
  const linkError=status==='invalid'?invalid:status==='linkError'?failed:undefined;
- return <div style={{paddingInline:16}}><Rows spacing="3u">
+ return <div ref={wrapper}><Rows spacing="3u">
  <Rows spacing="1u">
  <Text><Message id="intro" defaultMessage="Create a color palette from a Pixel Dojo or Pixel Router image. Try a sample or load your own result." description="Introduction to palette creation"/></Text>
  <div style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:8}}>
@@ -93,13 +108,12 @@ function App(){
  <Button variant="secondary" disabled={busy||!input.trim()} onClick={()=>{try{void load(resultUrl(input))}catch{set('invalid');setImage(undefined)}}}>{intl.formatMessage({id:"load",defaultMessage:"Load result",description:"Fetch image from provider"})}</Button>
  </Rows>
  {image&&<img src={image.url} alt={previewAlt} style={{display:'block',width:'100%',maxHeight:210,objectFit:'contain'}}/>}
- {image&&<div style={{display:'flex',flexWrap:'wrap',rowGap:8}}>{image.colors.map(c=><div key={c} style={{flex:1,minWidth:54,textAlign:'center'}}><div style={{background:c,height:36}}/><Text size="small">{c}</Text></div>)}</div>}
+ {image&&<ul role="list" style={{display:'flex',flexWrap:'wrap',rowGap:8,listStyle:'none',margin:0,padding:0}}>{image.colors.map(c=><li key={c} style={{flex:1,minWidth:54,textAlign:'center'}}><div style={{background:c,height:36}}/><Text size="small">{c}</Text></li>)}</ul>}
  {image&&<Rows spacing="1u">
  <Button variant="primary" disabled={busy} onClick={()=>insert(true)}>{intl.formatMessage({id:"palette",defaultMessage:"Add palette to design",description:"Insert a strip of colors"})}</Button>
  <Button variant="secondary" disabled={busy} onClick={()=>insert(false)}>{intl.formatMessage({id:"photo",defaultMessage:"Add image to design",description:"Insert the source image"})}</Button>
  </Rows>}
  {status==='busy'&&<div role="status"><Text><Message id="wait" defaultMessage="Processing…" description="Busy indicator"/></Text></div>}
- {(status==='loadError'||linkError)&&<Alert tone="critical">{linkError||failed}</Alert>}
  {status==='insertError'&&<Alert tone="critical">{intl.formatMessage({id:"retry",defaultMessage:"Couldn’t insert. Try a fixed-size design and check your connection.",description:"Upload or insertion failed"})}</Alert>}
  {status==='done'&&<Alert tone="positive">{intl.formatMessage({id:"done",defaultMessage:"Added to your design.",description:"Insertion succeeded"})}</Alert>}
  </Rows></div>;

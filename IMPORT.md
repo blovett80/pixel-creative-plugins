@@ -6,6 +6,8 @@ Use an existing result without giving the editor an API key. Pick a sample or ch
 
 ## Canva
 
+[Download the Canva developer build (0.2.3)](https://github.com/blovett80/pixel-creative-plugins/releases/download/canva-import-v0.2.3/Canva-Pixel-Import.zip). This build includes updated panel spacing, inline validation and an accessible list of colors.
+
 The Canva app is called Pixel Dojo Palette. The developer preview is available while marketplace approval is pending. The published source bundle and UI strings are under browser/dist/canva. Developers can upload app.js and strings.json in their own Developer Portal app with the Design Editor intent and write permissions for design content and private assets. In a fixed-size design, select a sample, then add the image or a separate color strip. The standalone build does not run paid models or use the optional local development helper.
 
 ## Figma and FigJam
