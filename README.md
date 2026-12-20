@@ -1,6 +1,6 @@
 # Pixel Media
 
-[Import a finished image into GIMP 3, Krita, Inkscape or LazPaint](raster/README.md) · [Download independent preview plugins](https://github.com/blovett80/pixel-creative-plugins/releases/tag/raster-v0.1.0)
+[Import a finished image into GIMP 3, Krita, Inkscape, LazPaint, darktable, Scribus or ImageJ](raster/README.md) · [Download independent preview plugins](https://github.com/blovett80/pixel-creative-plugins/releases/tag/raster-v0.1.0)
 
 [After Effects, DaVinci Resolve, Final Cut Pro, OBS Studio and Adobe Express](EDITORS.md) · [Editor downloads](https://github.com/blovett80/pixel-creative-plugins/releases/tag/editors-v1.1.0)
 
