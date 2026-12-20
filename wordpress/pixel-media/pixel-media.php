@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Pixel Media for PixelDojo and PixelRouter
  * Description: Generate images in Media and in the WooCommerce product editor with your own provider key.
- * Version: 0.2.0
+ * Version: 0.2.1
  * Author: PixelDojo
  * Requires at least: 6.2
  * Requires PHP: 7.4
@@ -25,7 +25,7 @@ add_action( 'add_meta_boxes_product', function ( $post ) {
 } );
 
 function panel( $product = null ) {
-    wp_enqueue_script( 'pixel-media', plugins_url( 'panel.js', __FILE__ ), array(), '0.2.0', true );
+    wp_enqueue_script( 'pixel-media', plugins_url( 'panel.js', __FILE__ ), array(), '0.2.1', true );
     ?>
     <div id="pixel-media" data-token="<?php echo esc_attr( wp_create_nonce( 'pixel-media' ) ); ?>" style="max-width:540px">
         <p><label>Provider<br><select class="widefat" data-provider><option>PixelDojo</option><option>PixelRouter</option></select></label></p>
@@ -53,10 +53,6 @@ function panel( $product = null ) {
 
 function fail( $message ) {
     wp_send_json_error( $message, 400 );
-}
-
-function field( $name ) {
-    return isset( $_POST[ $name ] ) && is_string( $_POST[ $name ] ) ? trim( wp_unslash( $_POST[ $name ] ) ) : '';
 }
 
 function api( $router, $key, $path, $body = null, $token = '' ) {
@@ -122,9 +118,14 @@ add_action( 'wp_ajax_pixel_media', function () {
     if ( ! current_user_can( 'upload_files' ) ) {
         wp_send_json_error( 'Upload permission required.', 403 );
     }
-    $provider = field( 'provider' );
+    $fields = array();
+    foreach ( array( 'provider', 'key', 'mode', 'ratio', 'request_id', 'approved', 'id' ) as $name ) {
+        $fields[ $name ] = isset( $_POST[ $name ] ) && is_string( $_POST[ $name ] )
+            ? sanitize_text_field( wp_unslash( $_POST[ $name ] ) ) : '';
+    }
+    $provider = $fields['provider'];
     $router = $provider === 'PixelRouter';
-    $key = field( 'key' );
+    $key = $fields['key'];
     if ( ( ! $router && $provider !== 'PixelDojo' ) || ! preg_match( '/^[!-~]{1,512}$/D', $key )
         || $router !== ( strpos( $key, 'pr_' ) === 0 )
         || ( $router && ! preg_match( '/^pr_(?:test_[a-f0-9]{48}|live_[a-f0-9]{64})$/D', $key ) ) ) {
@@ -132,12 +133,13 @@ add_action( 'wp_ajax_pixel_media', function () {
     }
     $sandbox = strpos( $key, 'pr_test_' ) === 0;
     $pattern = '/^[A-Za-z0-9_-]{1,160}$/D';
-    if ( field( 'mode' ) === 'submit' ) {
-        $ratio = field( 'ratio' );
-        $prompt = sanitize_textarea_field( field( 'prompt' ) );
-        $token = field( 'request_id' );
+    if ( $fields['mode'] === 'submit' ) {
+        $ratio = $fields['ratio'];
+        $prompt = isset( $_POST['prompt'] ) && is_string( $_POST['prompt'] )
+            ? sanitize_textarea_field( wp_unslash( $_POST['prompt'] ) ) : '';
+        $token = $fields['request_id'];
         if ( ! wp_is_uuid( $token, 4 ) || ! $prompt || strlen( $prompt ) > 7200 ||
-            ! in_array( $ratio, array( '1:1', '16:9', '9:16' ), true ) || ( ! $sandbox && field( 'approved' ) !== 'yes' ) ) {
+            ! in_array( $ratio, array( '1:1', '16:9', '9:16' ), true ) || ( ! $sandbox && $fields['approved'] !== 'yes' ) ) {
             fail( 'Check the prompt, aspect ratio and paid request confirmation.' );
         }
         $body = array( 'prompt' => $prompt, 'aspect_ratio' => $ratio );
@@ -163,8 +165,8 @@ add_action( 'wp_ajax_pixel_media', function () {
         }
         wp_send_json_success( array( 'id' => $id ) );
     }
-    $id = field( 'id' );
-    if ( field( 'mode' ) !== 'poll' || ! preg_match( $pattern, $id ) ) {
+    $id = $fields['id'];
+    if ( $fields['mode'] !== 'poll' || ! preg_match( $pattern, $id ) ) {
         fail( 'Enter a valid job ID.' );
     }
     $row = api( $router, $key, ( $router ? 'generations/' : 'jobs/' ) . $id );

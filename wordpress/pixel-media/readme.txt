@@ -3,7 +3,7 @@ Tags: image generation, media library, product images, woocommerce
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,9 @@ On Generate, your site sends the selected service your API key, prompt and ratio
 3. Select the provider and use your own key. Keep the job ID for recovery. Check provider activity before submitting again after a connection error.
 
 == Changelog ==
+
+= 0.2.1 =
+* Sanitize generation and resume fields directly after verifying the request nonce.
 
 = 0.2.0 =
 * Add generated images to the product gallery and guard against duplicate selection.
