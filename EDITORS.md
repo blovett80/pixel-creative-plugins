@@ -38,4 +38,4 @@ Use the independent CCX installers for Photoshop and Premiere Pro. Add a public 
 
 [Canva and Figma development setup](DEVELOPMENT.md) · [Report a problem](https://github.com/blovett80/pixel-creative-plugins/issues)
 
-OBS 33.0.3 on Apple silicon created hidden image and video sources in a private scene using the native libraries. The frontend controls were simulated. See tests/obs_native.py. Host calls were simulated for After Effects, Resolve and Express. XML was parsed against real media. Verify imports in your editor before production use. No paid API calls were used in these checks.
+OBS 33.0.3 on Apple silicon created hidden image and video sources in a private scene using the native libraries. The frontend controls were simulated. See tests/obs_native.py. Host calls were simulated for After Effects, Resolve and Express. JPEG, MP4 and a portrait clip with stereo audio all produced XML that passed Apple’s FCPXML 1.10 DTD. Final Cut Pro import still needs in-app verification. Verify imports in your editor before production use. No paid API calls were used in these checks.
