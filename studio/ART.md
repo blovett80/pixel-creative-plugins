@@ -45,7 +45,7 @@ Choose File → Generate Image… to create a document with a photo layer.
 
 [Download ZIP](https://github.com/blovett80/pixel-creative-plugins/releases/download/art-v0.1.0/mypaint-pixel-media.zip) · [Source](https://github.com/blovett80/mypaint/tree/aabef4d5ffa7076a5e02fe822044dd94abf5eb3d)
 
-Install the dependencies in mypaint/BUILDING.md, including the matching libmypaint, brushes and GTK bindings. The demo command starts a temporary installation.
+Install the dependencies in mypaint/BUILDING.md, including libmypaint 2.0, mypaint-brushes 2.0, GTK 3 bindings and the SVG loader for GdkPixbuf. The demo command starts a temporary installation.
 
 ```sh
 cd mypaint
@@ -57,4 +57,4 @@ Choose Layer → Generate Layer… to import the saved image. Avoid switching do
 
 ## Test coverage
 
-The downloaded Drawing source passed a Meson build, staged installation, menu resource inspection and schema test. The GTK commands were exercised in isolation with real Gio processes and bitmap decoding at the import boundary. The Gimel Studio menu handler opened documents in a Flutter test. Both providers used simulated responses. Full interactive Linux builds remain unverified.
+The downloaded Drawing source passed a Meson build, staged installation, menu resource inspection and schema test. Both GTK commands ran with real Gio processes. The MyPaint ZIP was built on macOS arm64. The generation callback imported a layer into a real document and undo restored the original layer count. All 125 library doctests and 34 host tests passed with 9 skipped. The Gimel Studio menu handler opened documents in a Flutter test. Both providers used simulated responses. Full interactive Linux builds remain unverified.
