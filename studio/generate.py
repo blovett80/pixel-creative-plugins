@@ -24,7 +24,10 @@ def create(provider, key, prompt, ratio, receipt, approved, notify, folder):
     notify(ident)
     for _ in range(120):
         if row["status"] == "completed":
-            suffix, data = download(row["url"])
+            if router and key.startswith("pr_live_"):
+                suffix, data = download(row["url"], live_router_image=True)
+            else:
+                suffix, data = download(row["url"])
             if suffix not in (".jpg", ".png", ".webp"):
                 raise ValueError("Expected an image.")
             folder.mkdir(exist_ok=True, mode=0o700)

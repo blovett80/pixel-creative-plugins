@@ -1,0 +1,10 @@
+{
+  "name": "PixelMedia",
+  "display_name": "Pixel Media",
+  "description": "Generate a new sprite with PixelDojo or PixelRouter through the local Pixel Studio companion.",
+  "author": "Brian Lovett",
+  "version": "0.1.0",
+  "license": "MIT",
+  "supported_api_versions": [10],
+  "nodes": ["PixelMedia.tscn"]
+}

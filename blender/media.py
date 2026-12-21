@@ -143,19 +143,24 @@ def submit(
     return result(key, request(key, path, body, str(uuid.uuid4())))
 
 
-def download(url):
+def download(url, *, live_router_image=False):
     parts = urlsplit(url)
-    if (
-        parts.scheme != "https"
-        or parts.netloc
-        not in (
-            "pixelrouter.ai",
-            "pixeldojo.ai",
-            "cdn.pixeldojo.ai",
-            "temp.pixeldojo.ai",
-        )
-        or not parts.path.startswith("/")
-    ):
+    allowed = parts.netloc in (
+        "pixelrouter.ai",
+        "pixeldojo.ai",
+        "cdn.pixeldojo.ai",
+        "temp.pixeldojo.ai",
+    )
+    if live_router_image and not allowed:
+        prefix = {
+            "im.runware.ai": "/image/",
+            "api.pruna.ai": "/v1/predictions/delivery/",
+            "cdn.wavespeed.ai": "/",
+            "d2h7xmz5gqybh9.cloudfront.net": "/output/",
+        }.get(parts.netloc)
+        allowed = bool(prefix and parts.path.startswith(prefix)
+                       and not re.search(r"(?i)(?:^|/)(?:\.|%2e){1,2}(?:/|$)|%2f|%5c|\\", parts.path))
+    if parts.scheme != "https" or not allowed or not parts.path.startswith("/"):
         raise ValueError(
             "Unsupported media host. Retrieve the file from your provider."
         )
