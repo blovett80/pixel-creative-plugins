@@ -39,7 +39,7 @@ Export any current crop first. Click the image icon labeled **Generate image** i
 
 ## cmdpxl
 
-[Review the change](https://github.com/knosmos/cmdpxl/pull/14). This source launch uses current dependencies in a separate virtual environment because upstream pins older versions.
+This is an independent fork. The [upstream PR](https://github.com/knosmos/cmdpxl/pull/14) was declined as out of scope. This source launch uses current dependencies in a separate virtual environment because upstream pins older versions.
 
 ```sh
 git clone https://github.com/blovett80/cmdpxl.git
