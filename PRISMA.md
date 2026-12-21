@@ -1,15 +1,15 @@
 # Aimeos Prisma for PHP
 
-Use PHP 8.2 or newer with Composer and the curl, gd and fileinfo extensions. Start in a separate test directory. The instructions below pin the source so you can check the exact provider code before installing it. Choose one checkout. The PixelDojo preview includes both providers.
+Use PHP 8.2 or newer with Composer and the curl, gd and fileinfo extensions. Start in a separate test directory. The instructions below pin the source so you can check the exact provider code before installing it. Choose one checkout. The PixelDojo checkout includes both providers.
 
 ## PixelDojo
 
-The [PixelDojo provider](https://github.com/aimeos/prisma/pull/212) is proposed upstream. The preview supports P-Image, P-Image Edit and P-Video. Set PIXELDOJO_API_KEY on the server. Submitting a run spends credits. The Pixel Router test key does not work here.
+The [PixelDojo provider](https://github.com/aimeos/prisma/pull/212) was merged on December 21, 2026 after the 0.8.0 release. The pinned source supports P-Image, P-Image Edit and P-Video. Set PIXELDOJO_API_KEY on the server. Submitting a run spends credits. The Pixel Router test key does not work here.
 
 ```sh
-git clone --single-branch --branch feat/pixeldojo-media https://github.com/blovett80/prisma.git prisma-preview
+git clone --single-branch --branch master https://github.com/aimeos/prisma.git prisma-preview
 cd prisma-preview
-git checkout --detach 8c8c17746543a1e57adf56e4e024c7185f546ca1
+git checkout --detach 2c207870168fe99d8085e28fe3122a5a5d73d45a
 composer install --no-dev --no-plugins --no-scripts
 ```
 
