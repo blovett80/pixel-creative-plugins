@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.1.0</Version>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="PixelMedia.cs;Companion.cs" />
+    <EmbeddedResource Include="PixelMedia.addin.xml" />
+    <Reference Include="$(PintaDir)/Pinta.Core.dll;$(PintaDir)/Mono.Addins.dll;$(PintaDir)/Gio-2.0.dll;$(PintaDir)/Gtk-4.0.dll;$(PintaDir)/GLib-2.0.dll;$(PintaDir)/GObject-2.0.dll;$(PintaDir)/Adw-1.dll" Private="false" />
+  </ItemGroup>
+</Project>

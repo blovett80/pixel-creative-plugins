@@ -1,0 +1,9 @@
+<Addin id="PixelMedia" version="0.1.0" category="Utilities">
+  <Header>
+    <Name>Pixel Media</Name>
+    <Description>Generate a new image with PixelDojo or PixelRouter using Pixel Studio.</Description>
+    <Author>Brian Lovett</Author>
+    <Url>https://github.com/blovett80/pixel-creative-plugins/tree/main/pinta</Url>
+  </Header>
+  <Dependencies><Addin id="Pinta" version="3.1" /></Dependencies>
+</Addin>
