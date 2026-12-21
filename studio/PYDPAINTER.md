@@ -1,6 +1,8 @@
 # Pixel Media for PyDPainter
 
-[Download ZIP](https://github.com/blovett80/pixel-creative-plugins/releases/download/brush-v0.1.0/pydpainter-pixel-media.zip) · [Upstream proposal](https://github.com/mriale/PyDPainter/pull/295) · [Modified editor source](https://github.com/blovett80/PyDPainter/tree/909b530)
+[Download ZIP](https://github.com/blovett80/pixel-creative-plugins/releases/download/brush-v0.1.0/pydpainter-pixel-media.zip) · [Merged upstream on develop](https://github.com/mriale/PyDPainter/pull/295) · [Modified editor source](https://github.com/blovett80/PyDPainter/tree/909b530)
+
+The [upstream merge](https://github.com/mriale/PyDPainter/commit/2e6d061732c46df3d875470e1b4cbcbf5e4495a0) landed on December 21, 2026 after the v2.2.1 release. Check your installed version for the optional command.
 
 This independent desktop preview includes the PyDPainter source with an optional Brush → Generate… command added on December 21, 2026. PyDPainter and those changes are distributed under the license in PyDPainter/LICENSE. The separate Pixel Studio companion runs in a local Python process.
 
