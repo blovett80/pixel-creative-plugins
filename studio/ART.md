@@ -14,7 +14,7 @@ These independent source previews add a menu command to each desktop editor. Eac
 
 [Download ZIP](https://github.com/blovett80/pixel-creative-plugins/releases/download/art-v0.1.0/drawing-pixel-media.zip) · [Source](https://github.com/blovett80/drawing/tree/581d85384fce905dd7b5b9e46c180910f7034605)
 
-Install the dependencies in drawing/CONTRIBUTING.md including GTK 3, PyGObject, Meson and Ninja. Use a private installation prefix.
+Install the dependencies in drawing/CONTRIBUTING.md including GTK 3, PyGObject, Meson, Ninja, desktop-file-utils and itstool. Install itstool even with translations disabled because Meson can require it for the help pages. Use a private installation prefix.
 
 ```sh
 cd drawing
@@ -57,4 +57,4 @@ Choose Layer → Generate Layer… to import the saved image. Avoid switching do
 
 ## Test coverage
 
-The GTK commands were exercised in isolation with real Gio processes and bitmap decoding at the import boundary. The Gimel Studio menu handler opened documents in a Flutter test. Both providers used simulated responses. Full interactive Linux builds remain unverified.
+The downloaded Drawing source passed a Meson build, staged installation, menu resource inspection and schema test. The GTK commands were exercised in isolation with real Gio processes and bitmap decoding at the import boundary. The Gimel Studio menu handler opened documents in a Flutter test. Both providers used simulated responses. Full interactive Linux builds remain unverified.

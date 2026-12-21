@@ -5,7 +5,7 @@
 This independent source preview adds Generate from Image… to the Text tool. The modified editor (December 21, 2026) is distributed under its original license in ascii-draw/COPYING. The separate Python and Tk dialog is in PixelStudio.
 
 1. Extract the ZIP. Copy PixelStudio to your home directory after backing up any existing generate.py. Preserve any previous images. Only run scripts you trust.
-2. Use a graphical Linux desktop outside Flatpak. Install Python 3 with Tk, GTK 4, libadwaita, PyGObject, pyfiglet, emoji, Meson, Ninja, gettext and the dependencies in the editor README. Check that `python3 -I "$HOME/PixelStudio/generate.py"` opens a dialog. Close it without submitting.
+2. Use a graphical Linux desktop outside Flatpak. Install Python 3 with Tk, GTK 4, libadwaita, PyGObject, pyfiglet, emoji, Meson, Ninja, gettext, desktop-file-utils and the dependencies in the editor README. Check that `python3 -I "$HOME/PixelStudio/generate.py"` opens a dialog. Close it without submitting.
 3. Close any running instance. Build and launch from the extracted directory.
 
 ```sh
@@ -22,4 +22,4 @@ ASCII_DRAW_GENERATOR="$HOME/PixelStudio/generate.py" "$PWD/local/bin/ascii-draw"
 
 The selected provider receives your key, prompt and aspect ratio. No canvas is uploaded. The dialog keeps the key in memory. PixelDojo uses P-Image at its credit rate. PixelRouter uses automatic routing capped at USD 0.25 per image. PixelRouter pr_test_ keys use sample media. Keep the job ID and resume interrupted work before submitting again. Closing the editor does not cancel paid requests.
 
-The isolated callbacks passed tests with simulated responses, cancellation, invalid files and edits during generation. Full interactive GNOME testing remains pending.
+The downloaded source passed a Meson build, staged installation, sidebar resource inspection and schema test. The isolated callbacks passed tests with simulated responses, cancellation, invalid files and edits during generation. Full interactive GNOME testing remains pending.
