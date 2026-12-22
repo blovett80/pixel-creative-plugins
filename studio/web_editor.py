@@ -91,6 +91,8 @@ if __name__ == "__main__":
     port = 48128
     if (EDITOR / "Canvas.js").is_file():
         port = 48127
+    elif (EDITOR / "bundle.js").is_file() and (EDITOR / "POXI.txt").is_file():
+        port = 48130
     elif (EDITOR / "assets").is_dir():
         port = 48129
     with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
