@@ -44,6 +44,8 @@ Open a document and choose **File → Generate image**. Stay in that document un
 
 ## Ipe
 
+[Standalone source and installation instructions](../ipe/README.md)
+
 [Download the Ipe extension](https://github.com/blovett80/pixel-creative-plugins/releases/download/tools-v0.1.0/ipe-pixel-media.zip). Copy generator.lua to your personal ipelets folder. Use **Help → Show configuration** to locate it. On Linux the default is ~/.local/share/ipe/ipelets. On macOS it is ~/Library/Ipe/Ipelets. Restart desktop Ipe from a shell, for example on Linux
 
 ```sh
