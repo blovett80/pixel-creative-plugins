@@ -88,7 +88,11 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     if not (EDITOR / "index.html").is_file() or not GENERATOR.is_file():
         sys.exit("Extract the entire editor bundle before starting.")
-    port = 48127 if (EDITOR / "Canvas.js").exists() else 48128
+    port = 48128
+    if (EDITOR / "Canvas.js").is_file():
+        port = 48127
+    elif (EDITOR / "assets").is_dir():
+        port = 48129
     with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
         url = f"http://127.0.0.1:{port}/"
         print("Open", url, "and keep this terminal running. Stop with Ctrl+C.")

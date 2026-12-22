@@ -1,4 +1,4 @@
-# Local image generation in Method Draw and PixelCraft
+# Local image generation in Method Draw, PixelCraft and MiNi PhotoEditor
 
 These independent previews include the modified editor source, a local web server and Pixel Media Studio. The upstream websites are unchanged.
 
@@ -18,3 +18,9 @@ The dialog sends the prompt and credentials to the selected provider. It does no
 ## PixelCraft
 
 [Download PixelCraft](https://github.com/blovett80/pixel-creative-plugins/releases/download/web-v0.1.0/pixelcraft-pixel-media.zip) and select grid dimensions. Save any existing work. Choose ☰ → Generate image and confirm replacement to sample the result onto your grid. The local port is 48127.
+
+## MiNi PhotoEditor
+
+[Download MiNi PhotoEditor](https://github.com/blovett80/pixel-creative-plugins/releases/download/web-v0.1.1/mini-photoeditor-pixel-media.zip). Use a browser with WebGL 2. Choose **Generate image** on the opening screen. After generation the image opens as a new edit. Use **download** to export. The local port is 48129. This bundle omits remote scripts, including analytics and the GPS map. The map is unavailable offline.
+
+To build from source, place [minijs at eda2f7a](https://github.com/xdadda/minijs/tree/eda2f7a902f3ee09e4829cca4a67e4ca13ae8097) in a sibling folder named minijs and [mini-gl](https://github.com/xdadda/mini-gl) at 2823885 in a sibling folder named mini_gl. Install dependencies and run `npm run build` first in mini_gl, then in the editor. Put the generated dist contents in the editor directory beside web_editor.py.
